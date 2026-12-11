@@ -17,7 +17,7 @@ exports.getDoctors = async (req, res) => {
       query.isAvailable = available === 'true';
     }
 
-    const doctors = await User.find(query).select('-password');
+    const doctors = await User.find(query).select('name specialty experience rating consultationFee');
 
     res.status(200).json({
       success: true,
@@ -38,7 +38,7 @@ exports.getDoctors = async (req, res) => {
 // @access  Public
 exports.getDoctor = async (req, res) => {
   try {
-    const doctor = await User.findById(req.params.id).select('-password');
+    const doctor = await User.findById(req.params.id).select('name specialty experience rating consultationFee');
 
     if (!doctor || doctor.role !== 'doctor') {
       return res.status(404).json({
