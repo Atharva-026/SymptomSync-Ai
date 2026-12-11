@@ -45,11 +45,11 @@ const DoctorDashboard = () => {
 
   const handleStartCall = async (appointment) => {
     try {
-      console.log('🎥 Starting call for appointment:', appointment._id);
+      console.log('Starting call for appointment:', appointment._id);
       
       // Create unique Daily.co room
       const room = await videoService.createRoom(appointment._id);
-      console.log('✅ Room created:', room);
+      console.log('Room created:', room);
       
       // Update appointment status and room URL in backend
       try {
@@ -57,9 +57,9 @@ const DoctorDashboard = () => {
           status: 'in-progress',
           roomUrl: room.url
         });
-        console.log('✅ Appointment updated with room URL');
+        console.log('Appointment updated with room URL');
       } catch (updateError) {
-        console.warn('⚠️ Could not update appointment, but continuing with call:', updateError);
+        console.warn('Could not update appointment, but continuing with call:', updateError);
       }
       
       setVideoRoomUrl(room.url);
@@ -70,7 +70,7 @@ const DoctorDashboard = () => {
       await loadAppointments();
       
     } catch (error) {
-      console.error('❌ Error starting video call:', error);
+      console.error('Error starting video call:', error);
       alert(`Failed to start video call: ${error.message || 'Please try again.'}`);
     }
   };
@@ -99,7 +99,7 @@ const DoctorDashboard = () => {
   };
 
   const handleRecordScanned = (recordData) => {
-    console.log('📋 Record scanned by doctor:', recordData);
+    console.log('Record scanned by doctor:', recordData);
     setScannedRecord(recordData);
     setShowQRScanner(false); // Close QR scanner
     setShowScannedRecord(true); // Show full record view
@@ -118,16 +118,13 @@ const DoctorDashboard = () => {
         <Card.Body className="p-4">
           <Row className="align-items-center">
             <Col md={8}>
-              <h2 className="h3 mb-2">Welcome, {user?.name}! 👨‍⚕️</h2>
+              <h2 className="h3 mb-2">Welcome, {user?.name}</h2>
               <p className="text-muted mb-0">
                 {user?.specialty} • {user?.experience}
               </p>
               <p className="text-muted">
                 You have <strong>{scheduledAppointments.length}</strong> appointments scheduled
               </p>
-            </Col>
-            <Col md={4} className="text-end">
-              <div style={{ fontSize: '6rem' }}>👨‍⚕️</div>
             </Col>
           </Row>
         </Card.Body>
@@ -138,7 +135,7 @@ const DoctorDashboard = () => {
         <Col md={3}>
           <Card className="shadow-sm border-0 text-center">
             <Card.Body>
-              <FaCalendarCheck size={32} className="text-primary mb-2" />
+              <FaCalendarCheck size={22} className="text-primary mb-2" aria-hidden="true" />
               <h3 className="mb-0">{scheduledAppointments.length}</h3>
               <small className="text-muted">Scheduled</small>
             </Card.Body>
@@ -147,7 +144,7 @@ const DoctorDashboard = () => {
         <Col md={3}>
           <Card className="shadow-sm border-0 text-center">
             <Card.Body>
-              <FaUserInjured size={32} className="text-danger mb-2" />
+              <FaUserInjured size={22} className="text-danger mb-2" aria-hidden="true" />
               <h3 className="mb-0">{urgentAppointments.length}</h3>
               <small className="text-muted">Urgent Cases</small>
             </Card.Body>
@@ -156,7 +153,7 @@ const DoctorDashboard = () => {
         <Col md={3}>
           <Card className="shadow-sm border-0 text-center">
             <Card.Body>
-              <FaVideo size={32} className="text-success mb-2" />
+              <FaVideo size={22} className="text-success mb-2" aria-hidden="true" />
               <h3 className="mb-0">{inProgressAppointments.length}</h3>
               <small className="text-muted">In Progress</small>
             </Card.Body>
@@ -165,7 +162,7 @@ const DoctorDashboard = () => {
         <Col md={3}>
           <Card className="shadow-sm border-0 text-center">
             <Card.Body>
-              <FaClock size={32} className="text-info mb-2" />
+              <FaClock size={22} className="text-info mb-2" aria-hidden="true" />
               <h3 className="mb-0">{completedAppointments.length}</h3>
               <small className="text-muted">Completed</small>
             </Card.Body>
@@ -176,7 +173,7 @@ const DoctorDashboard = () => {
       {/* Urgent Cases Alert */}
       {urgentAppointments.length > 0 && (
         <Alert variant="danger" className="mb-4">
-          <strong>⚠️ {urgentAppointments.length} Urgent Case(s) Require Attention!</strong>
+          <strong>{urgentAppointments.length} urgent case(s) need attention</strong>
           <p className="mb-0 mt-2">
             High-risk patients are waiting. Please prioritize these consultations.
           </p>
@@ -184,7 +181,7 @@ const DoctorDashboard = () => {
       )}
 
       {/* Quick Actions */}
-      <div className="mb-4 d-flex justify-content-center gap-3 flex-wrap">
+      <div className="mb-4 d-flex gap-3 flex-wrap">
         <Button variant="outline-primary" size="lg" onClick={() => setShowQRScanner(true)}>
           <FaQrcode className="me-2" />
           Scan Patient Medical Record
@@ -290,7 +287,7 @@ const DoctorDashboard = () => {
   return (
     <>
       <Header />
-      <Container fluid className="py-4" style={{ backgroundColor: '#f8f9fa', minHeight: '100vh' }}>
+      <Container fluid as="main" id="main-content" className="ss-page py-0">
         <Container>
           {view === 'home' && renderHome()}
           {view === 'video' && renderVideoCall()}

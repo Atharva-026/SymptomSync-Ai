@@ -173,14 +173,14 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
       <Card className="shadow-custom fade-in border-success" style={{ borderWidth: '3px' }}>
         <Card.Body className="p-5 text-center">
           <FaCheckCircle size={80} className="text-success mb-4" />
-          <h2 className="h3 mb-3">Appointment Confirmed! 🎉</h2>
+          <h2 className="h3 mb-3">Appointment Confirmed! </h2>
           <p className="text-muted mb-4">Your video consultation has been successfully scheduled</p>
 
           <Card className="bg-light mb-4">
             <Card.Body>
               <Row className="align-items-center">
                 <Col md={3} className="text-center">
-                  <div style={{ fontSize: '4rem' }}>👨‍⚕️</div>
+                  <span className="ss-icon-tile"><FaUserMd aria-hidden="true" /></span>
                 </Col>
                 <Col md={9}>
                   <h5 className="mb-2">{selectedDoctor.name}</h5>
@@ -219,7 +219,7 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
           )}
 
           <Alert variant="info" className="mb-4">
-            <strong>📧 Confirmation sent!</strong> We've sent the appointment details to your email.
+            <strong>Confirmation sent!</strong> We've sent the appointment details to your email.
           </Alert>
 
           <Button variant="outline-primary" onClick={handleBackToDashboard}>
@@ -248,13 +248,13 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
 
         {riskLevel >= 60 && (
           <Alert variant="warning" className="mb-4">
-            <strong>⚠️ Recommended:</strong> Based on your risk level ({riskLevel}%), we recommend
+            <strong>Recommended:</strong> Based on your risk level ({riskLevel}%), we recommend
             scheduling a consultation within 24 hours.
           </Alert>
         )}
 
         <Alert variant="info" className="mb-4">
-          <strong>💡 AI Recommendation:</strong> Consider seeing a <strong>{recommendedSpecialty}</strong> for your symptoms.
+          <strong>AI Recommendation:</strong> Consider seeing a <strong>{recommendedSpecialty}</strong> for your symptoms.
         </Alert>
 
         {assessmentData?.symptoms && (
@@ -273,7 +273,7 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
               <Alert variant="warning">
                 <p className="mb-2">No doctors available at the moment.</p>
                 <Button variant="outline-warning" size="sm" onClick={fetchDoctors}>
-                  🔄 Retry Loading Doctors
+                  Retry Loading Doctors
                 </Button>
               </Alert>
             ) : (
@@ -288,13 +288,13 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
                       <Card.Body className="p-3">
                         <Row className="align-items-center">
                           <Col xs={3} className="text-center">
-                            <div style={{ fontSize: '3rem' }}>👨‍⚕️</div>
+                            <span className="ss-icon-tile"><FaUserMd aria-hidden="true" /></span>
                           </Col>
                           <Col xs={9}>
                             <h6 className="mb-1 fw-bold">{doctor.name}</h6>
                             <p className="mb-1 small text-muted">{doctor.specialty || 'General Physician'}</p>
                             <div className="d-flex align-items-center gap-2 mb-2">
-                              <Badge bg="warning" text="dark">⭐ {doctor.rating || 4.5}</Badge>
+                              <Badge bg="warning" text="dark">{doctor.rating || 4.5}</Badge>
                               <span className="small text-muted">
                                 {doctor.experience ? `${doctor.experience} years` : '5+ years'}
                               </span>
@@ -307,7 +307,7 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
                         </Row>
                         {isRecommended(doctor) && (
                           <div className="mt-2">
-                            <Badge bg="primary" className="w-100">✓ Recommended for your symptoms</Badge>
+                            <Badge bg="primary" className="w-100">Recommended for your symptoms</Badge>
                           </div>
                         )}
                       </Card.Body>
@@ -325,7 +325,7 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
               <Card.Body className="p-3">
                 <Row className="align-items-center">
                   <Col xs={2} className="text-center">
-                    <div style={{ fontSize: '2.5rem' }}>👨‍⚕️</div>
+                    <span className="ss-icon-tile"><FaUserMd aria-hidden="true" /></span>
                   </Col>
                   <Col xs={8}>
                     <h6 className="mb-0">{selectedDoctor.name}</h6>
@@ -428,7 +428,7 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
 
             <div className="d-flex gap-3">
               <Button variant="outline-secondary" onClick={() => setBookingStep('select-doctor')}>
-                ← Back
+                Back
               </Button>
               <Button
                 variant="primary"

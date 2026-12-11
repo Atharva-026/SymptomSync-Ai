@@ -15,7 +15,7 @@ const ScannedRecordView = ({ show, onHide, recordData }) => {
       </Modal.Header>
       <Modal.Body className="p-4">
         <Alert variant="success" className="mb-4">
-          <strong>✅ Record accessed via QR scan</strong>
+          <strong>Record accessed via QR scan</strong>
           <div className="small mt-1">This record was shared by the patient</div>
         </Alert>
 
@@ -143,7 +143,7 @@ const ScannedRecordView = ({ show, onHide, recordData }) => {
 
         <Alert variant="warning" className="mb-0">
           <small>
-            <strong>⚠️ Privacy Notice:</strong> This medical information is confidential. 
+            <strong>Privacy Notice:</strong> This medical information is confidential. 
             Handle it in accordance with HIPAA and patient privacy regulations.
           </small>
         </Alert>

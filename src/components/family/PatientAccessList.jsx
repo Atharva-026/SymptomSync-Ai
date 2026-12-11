@@ -1,6 +1,7 @@
 // src/components/family/PatientAccessList.jsx
 
 import React from 'react';
+import { FaUserInjured } from 'react-icons/fa';
 import { Card, Badge, Button, Row, Col } from 'react-bootstrap';
 import { 
   FaUser, FaCalendarAlt, FaFileAlt, FaStethoscope, 
@@ -42,9 +43,7 @@ const PatientAccessList = ({ patients, onRefresh }) => {
   if (!patients || patients.length === 0) {
     return (
       <div className="text-center py-5">
-        <div className="mb-3" style={{ fontSize: '4rem', opacity: 0.3 }}>
-          🏥
-        </div>
+        <div className="ss-empty-icon"><FaUserInjured aria-hidden="true" /></div>
         <h4 className="text-muted">No Patient Access</h4>
         <p className="text-muted">
           You haven't been granted access to manage any patient's healthcare yet

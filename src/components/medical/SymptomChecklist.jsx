@@ -96,9 +96,9 @@ const SymptomChecklist = ({ onSelect, primarySymptom }) => {
                 className="user-select-none"
                 style={{
                   padding: '10px',
-                  backgroundColor: selectedSymptoms.includes(symptom) ? '#e7f3ff' : '#f8f9fa',
+                  backgroundColor: selectedSymptoms.includes(symptom) ? '#e3f3ef' : '#f0f6f3',
                   borderRadius: '8px',
-                  border: selectedSymptoms.includes(symptom) ? '2px solid #0d6efd' : '2px solid transparent',
+                  border: selectedSymptoms.includes(symptom) ? '2px solid #0f766e' : '2px solid transparent',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease'
                 }}
@@ -119,7 +119,7 @@ const SymptomChecklist = ({ onSelect, primarySymptom }) => {
                   style={{ cursor: 'pointer' }}
                   onClick={() => handleToggle(symptom)}
                 >
-                  {symptom} ✕
+                  {symptom} ×
                 </Badge>
               ))}
             </div>
@@ -128,7 +128,7 @@ const SymptomChecklist = ({ onSelect, primarySymptom }) => {
 
         {selectedSymptoms.length === 0 && (
           <div className="alert alert-info mt-3 mb-0">
-            <small>💡 Select all symptoms that apply to help us provide better recommendations</small>
+            <small>Select all symptoms that apply to help us provide better recommendations</small>
           </div>
         )}
       </Card.Body>

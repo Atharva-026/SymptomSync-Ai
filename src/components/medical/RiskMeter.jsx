@@ -18,10 +18,10 @@ const RiskMeter = ({ riskLevel }) => {
   }
 
   const getRiskCategory = (score) => {
-    if (score >= 80) return { label: 'EMERGENCY', color: 'danger', icon: '🚨' };
-    if (score >= 60) return { label: 'HIGH', color: 'warning', icon: '⚠️' };
-    if (score >= 40) return { label: 'MODERATE', color: 'info', icon: '📋' };
-    return { label: 'LOW', color: 'success', icon: '✅' };
+    if (score >= 80) return { label: 'EMERGENCY', color: 'danger' };
+    if (score >= 60) return { label: 'HIGH', color: 'warning' };
+    if (score >= 40) return { label: 'MODERATE', color: 'info' };
+    return { label: 'LOW', color: 'success' };
   };
 
   const risk = getRiskCategory(safeRiskLevel);
@@ -31,7 +31,7 @@ const RiskMeter = ({ riskLevel }) => {
       <Card.Body>
         <div className="text-center mb-3">
           <h5 className="mb-2">
-            {risk.icon} Risk Assessment
+            Risk Assessment
           </h5>
           <div className="display-4 fw-bold" style={{ color: `var(--bs-${risk.color})` }}>
             {Math.round(safeRiskLevel)}%

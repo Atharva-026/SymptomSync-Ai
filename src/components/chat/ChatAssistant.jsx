@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Button, Alert, Badge } from 'react-bootstrap';
 import {
-  FaRobot, FaUser, FaPaperPlane, FaBars, FaPlus, FaFileImport, FaTimes, FaExclamationTriangle
+  FaRobot, FaUser, FaPaperPlane, FaBars, FaPlus, FaFileImport, FaTimes, FaExclamationTriangle, FaStethoscope, FaBookMedical, FaPills
 } from 'react-icons/fa';
 import chatService from '../../services/chatService';
 import ChatSidebar from './ChatSidebar';
@@ -12,9 +12,9 @@ import ImportModal from './ImportModal';
 import './chat.css';
 
 const STARTERS = [
-  { icon: '🩺', title: 'Check my symptoms', text: 'I want to check some symptoms I am having.' },
-  { icon: '📖', title: 'Understand a condition', text: 'I want to understand a medical condition.' },
-  { icon: '💊', title: 'Ask about my medicines', text: 'I have a question about my medicines.' }
+  { icon: <FaStethoscope aria-hidden="true" />, title: 'Check my symptoms', text: 'I want to check some symptoms I am having.' },
+  { icon: <FaBookMedical aria-hidden="true" />, title: 'Understand a condition', text: 'I want to understand a medical condition.' },
+  { icon: <FaPills aria-hidden="true" />, title: 'Ask about my medicines', text: 'I have a question about my medicines.' }
 ];
 
 const ChatAssistant = ({ onBookAppointment }) => {
@@ -230,7 +230,7 @@ const ChatAssistant = ({ onBookAppointment }) => {
                 <div className="chat-starters">
                   {STARTERS.map((s) => (
                     <button key={s.title} type="button" className="chat-starter" onClick={() => send(s.text)}>
-                      <div style={{ fontSize: '1.5rem' }}>{s.icon}</div>
+                      <div className="chat-starter-icon">{s.icon}</div>
                       <div className="fw-semibold mt-1">{s.title}</div>
                     </button>
                   ))}

@@ -14,7 +14,7 @@ const EmergencyWarning = ({ onAcknowledge, symptoms }) => {
       <Card.Body className="p-4 bg-danger text-white">
         <div className="text-center mb-4">
           <FaAmbulance size={64} className="mb-3" />
-          <h2 className="h3 fw-bold mb-2">⚠️ EMERGENCY ALERT ⚠️</h2>
+          <h2 className="h3 fw-bold mb-2">EMERGENCY ALERT </h2>
           <p className="h5 mb-0">Your symptoms require immediate medical attention</p>
         </div>
 
@@ -30,7 +30,7 @@ const EmergencyWarning = ({ onAcknowledge, symptoms }) => {
 
         <div className="bg-white text-dark rounded p-4 mb-4">
           <h4 className="h5 fw-bold mb-3 text-danger">
-            🚨 IMMEDIATE ACTIONS REQUIRED:
+            IMMEDIATE ACTIONS REQUIRED:
           </h4>
           <ol className="mb-0 ps-3">
             <li className="mb-2">

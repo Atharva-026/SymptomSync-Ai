@@ -144,7 +144,7 @@ const ViewSharedRecord = () => {
           {/* Doctor Access Info */}
           {user && user.role === 'doctor' && (
             <Alert variant="success">
-              <strong>✓ Access Granted</strong>
+              <strong>Access Granted</strong>
               <p className="mb-0 mt-2">
                 You now have access to this medical record. It has been added to your shared
                 records dashboard.
@@ -155,7 +155,7 @@ const ViewSharedRecord = () => {
           {/* Privacy Notice */}
           <Alert variant="warning" className="mb-0">
             <small>
-              <strong>🔒 Privacy Protected:</strong> This record is shared securely. Access
+              <strong>Privacy Protected:</strong> This record is shared securely. Access
               is tracked and can be revoked by the patient at any time.
               {record.shareExpiresAt && (
                 <> This link expires on {new Date(record.shareExpiresAt).toLocaleString()}.</>

@@ -1,6 +1,7 @@
 // src/components/family/FamilyMembersList.jsx
 
 import React, { useState } from 'react';
+import { FaUserFriends } from 'react-icons/fa';
 import { Table, Badge, Button, Dropdown, Modal, Form, Row, Col } from 'react-bootstrap';
 import { 
   FaEllipsisV, FaEdit, FaTrash, FaStar, FaCheckCircle, 
@@ -78,9 +79,7 @@ const FamilyMembersList = ({ familyMembers, onRevokeAccess, onUpdatePermissions,
   if (!familyMembers || familyMembers.length === 0) {
     return (
       <div className="text-center py-5">
-        <div className="mb-3" style={{ fontSize: '4rem', opacity: 0.3 }}>
-          👨‍👩‍👧‍👦
-        </div>
+        <div className="ss-empty-icon"><FaUserFriends aria-hidden="true" /></div>
         <h4 className="text-muted">No Family Members Yet</h4>
         <p className="text-muted">
           Click "Invite Family Member" to add someone who can help manage your healthcare

@@ -70,7 +70,7 @@ const PatientDashboard = () => {
         <Card.Body className="p-4">
           <Row className="align-items-center">
             <Col md={8}>
-              <h2 className="h3 mb-2">Welcome back, {user?.name}!</h2>
+              <h2 className="h3 mb-2">Welcome back, {user?.name}</h2>
               <p className="text-muted mb-3">
                 Chat with the AI assistant about your symptoms or reports, or manage your appointments.
               </p>
@@ -84,9 +84,6 @@ const PatientDashboard = () => {
                   Schedule Consultation
                 </Button>
               </div>
-            </Col>
-            <Col md={4} className="text-center d-none d-md-block">
-              <div style={{ fontSize: '8rem' }}>🏥</div>
             </Col>
           </Row>
         </Card.Body>
@@ -160,7 +157,7 @@ const PatientDashboard = () => {
                 <FaCalendarAlt className="me-2" /> Schedule Consultation
               </ListGroup.Item>
               <ListGroup.Item action onClick={() => setActiveTab('records')}>
-                📄 Medical Records
+                Medical Records
               </ListGroup.Item>
               <ListGroup.Item action onClick={() => setView('billing')}>
                 Billing and invoices
@@ -216,13 +213,13 @@ const PatientDashboard = () => {
   return (
     <>
       <Header />
-      <Container fluid className="py-4" style={{ backgroundColor: '#f8f9fa', minHeight: '100vh' }}>
+      <Container fluid as="main" id="main-content" className="ss-page py-0">
         <Container>
           {view === 'home' && activeTab === 'home' && renderHome()}
           {view === 'home' && activeTab === 'records' && (
             <>
               <Button variant="link" className="mb-3 p-0" onClick={() => setActiveTab('home')}>
-                ← Back to Dashboard
+                Back to Dashboard
               </Button>
               <MedicalRecordsDashboard />
             </>

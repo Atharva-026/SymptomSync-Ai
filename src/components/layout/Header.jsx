@@ -21,63 +21,62 @@ const Header = () => {
     }
   };
 
+  const isActive = (path) => location.pathname === path;
+
   return (
-    <Navbar className="gradient-header shadow-custom" variant="dark" expand="lg">
+    <Navbar className="ss-header" variant="light" expand="lg" sticky="top">
+      <a href="#main-content" className="ss-skip-link">Skip to main content</a>
       <Container>
-        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center">
-          <FaHeartbeat size={32} className="me-3" />
-          <div>
-            <h1 className="mb-0 h3">SymptomSync AI</h1>
-            <small className="text-white-50">Healthcare that truly listens</small>
-          </div>
+        <Navbar.Brand as={Link} to="/" className="ss-brand p-0">
+          <span className="ss-brand-mark" aria-hidden="true">
+            <FaHeartbeat />
+          </span>
+          <span>SymptomSync AI</span>
         </Navbar.Brand>
 
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto align-items-center">
-            {/* Always show About link */}
-            <Nav.Link as={Link} to="/about" className="text-white me-3 d-flex align-items-center">
-              <FaInfoCircle className="me-2" />
+        <Navbar.Toggle aria-controls="main-navbar-nav" aria-label="Toggle navigation" />
+
+        <Navbar.Collapse id="main-navbar-nav">
+          <Nav className="ms-auto align-items-lg-center gap-lg-1 pt-3 pt-lg-0">
+            <Nav.Link
+              as={Link}
+              to="/about"
+              className="ss-nav-link"
+              aria-current={isActive('/about') ? 'page' : undefined}
+            >
+              <FaInfoCircle aria-hidden="true" />
               About
             </Nav.Link>
 
-            {/* Only show these when user is logged in */}
             {user && (
               <>
-                <Nav.Link as={Link} to="/family-access" className="text-white me-4 d-flex align-items-center">
-                  <FaUserFriends className="me-2" />
+                <Nav.Link
+                  as={Link}
+                  to="/family-access"
+                  className="ss-nav-link"
+                  aria-current={isActive('/family-access') ? 'page' : undefined}
+                >
+                  <FaUserFriends aria-hidden="true" />
                   Family Access
                 </Nav.Link>
 
-                <Button 
-                  variant="light" 
-                  className="book-consultation-btn d-flex align-items-center fw-bold"
+                <Button
+                  variant="primary"
+                  className="d-inline-flex align-items-center justify-content-center gap-2 ms-lg-2 mt-2 mt-lg-0"
                   onClick={handleBookClick}
                 >
-                  <FaCalendarCheck className="me-2 text-primary" />
+                  <FaCalendarCheck aria-hidden="true" />
                   <span>Book a Consultation</span>
                 </Button>
               </>
             )}
 
-            {/* Show Login/Register when not logged in */}
             {!user && (
-              <div className="d-flex gap-2">
-                <Button 
-                  as={Link}
-                  to="/login" 
-                  variant="outline-light"
-                  size="sm"
-                >
-                  Login
+              <div className="d-flex gap-2 ms-lg-2 mt-2 mt-lg-0">
+                <Button as={Link} to="/login" variant="outline-secondary">
+                  Log in
                 </Button>
-                <Button 
-                  as={Link}
-                  to="/register" 
-                  variant="light"
-                  size="sm"
-                >
+                <Button as={Link} to="/register" variant="primary">
                   Get Started
                 </Button>
               </div>

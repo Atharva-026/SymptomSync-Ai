@@ -33,7 +33,7 @@ const DoctorDashboard = () => {
       // Create Daily.co room
       const room = await dailyAPI.createRoom(`appointment-${appointment._id || appointment.id}`);
       
-      console.log('✅ Room created:', room);
+      console.log('Room created:', room);
       
       // Update appointment with room URL
       await startVideoCall(appointment._id || appointment.id, room.url);
@@ -42,7 +42,7 @@ const DoctorDashboard = () => {
       setActiveCall(appointment);
       setView('video');
     } catch (error) {
-      console.error('❌ Error starting video call:', error);
+      console.error('Error starting video call:', error);
       alert(`Failed to start video call: ${error.message || 'Please try again.'}`);
     }
   };
@@ -72,16 +72,13 @@ const DoctorDashboard = () => {
         <Card.Body className="p-4">
           <Row className="align-items-center">
             <Col md={8}>
-              <h2 className="h3 mb-2">Welcome, {user?.name}! 👨‍⚕️</h2>
+              <h2 className="h3 mb-2">Welcome, {user?.name}! </h2>
               <p className="text-muted mb-0">
                 {user?.specialty} • {user?.experience} experience
               </p>
               <p className="text-muted">
                 You have <strong>{scheduledAppointments.length}</strong> appointments scheduled today
               </p>
-            </Col>
-            <Col md={4} className="text-end">
-              <div style={{ fontSize: '6rem' }}>👨‍⚕️</div>
             </Col>
           </Row>
         </Card.Body>
@@ -132,7 +129,7 @@ const DoctorDashboard = () => {
       {/* Urgent Cases Alert */}
       {urgentAppointments.length > 0 && (
         <Alert variant="danger" className="mb-4">
-          <strong>⚠️ {urgentAppointments.length} Urgent Case(s) Require Attention!</strong>
+          <strong>{urgentAppointments.length} Urgent Case(s) Require Attention!</strong>
           <p className="mb-0 mt-2">
             High-risk patients are waiting. Please prioritize these consultations.
           </p>
@@ -228,7 +225,7 @@ const DoctorDashboard = () => {
   return (
     <>
       <Header />
-      <Container fluid className="py-4" style={{ backgroundColor: '#f8f9fa', minHeight: '100vh' }}>
+      <Container fluid as="main" id="main-content" className="ss-page py-0">
         <Container>
           {view === 'home' ? renderHome() : renderVideoCall()}
         </Container>

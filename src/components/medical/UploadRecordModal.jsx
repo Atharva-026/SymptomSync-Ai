@@ -20,11 +20,11 @@ const UploadRecordModal = ({ show, onHide, onUploadSuccess, patientId, patientNa
   const [success, setSuccess] = useState(false);
 
   const recordTypes = [
-    { value: 'lab_report', label: '🧪 Lab Report' },
-    { value: 'prescription', label: '💊 Prescription' },
-    { value: 'scan', label: '🔬 Scan (CT/MRI)' },
-    { value: 'xray', label: '🦴 X-Ray' },
-    { value: 'other', label: '📄 Other' },
+    { value: 'lab_report', label: 'Lab Report' },
+    { value: 'prescription', label: 'Prescription' },
+    { value: 'scan', label: 'Scan (CT/MRI)' },
+    { value: 'xray', label: 'X-Ray' },
+    { value: 'other', label: 'Other' },
   ];
 
   const handleChange = (e) => {

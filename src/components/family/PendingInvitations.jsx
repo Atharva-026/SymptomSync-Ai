@@ -7,12 +7,12 @@ import moment from 'moment';
 
 const PendingInvitations = ({ invitations, onAccept, onReject }) => {
   const permissionLabels = {
-    viewRecords: '📄 View Records',
-    manageAppointments: '📅 Manage Appointments',
-    viewAssessments: '🩺 View Assessments',
-    manageMedications: '💊 Manage Medications',
-    uploadRecords: '📤 Upload Records',
-    emergencyContact: '🚨 Emergency Contact'
+    viewRecords: 'View Records',
+    manageAppointments: 'Manage Appointments',
+    viewAssessments: 'View Assessments',
+    manageMedications: 'Manage Medications',
+    uploadRecords: 'Upload Records',
+    emergencyContact: 'Emergency Contact'
   };
 
   const getRelationshipLabel = (relationship) => {
@@ -31,9 +31,7 @@ const PendingInvitations = ({ invitations, onAccept, onReject }) => {
   if (!invitations || invitations.length === 0) {
     return (
       <div className="text-center py-5">
-        <div className="mb-3" style={{ fontSize: '4rem', opacity: 0.3 }}>
-          ✉️
-        </div>
+        <div className="ss-empty-icon"><FaEnvelope aria-hidden="true" /></div>
         <h4 className="text-muted">No Pending Invitations</h4>
         <p className="text-muted">
           You don't have any family access requests at the moment

@@ -73,7 +73,7 @@ const FollowUpQuestions = ({ questions, onComplete }) => {
                 className="flex-fill"
                 onClick={() => handleAnswer(question.id, 'yes')}
               >
-                ✓ Yes
+                Yes
               </Button>
               <Button
                 variant={answers[question.id] === 'no' ? 'danger' : 'outline-danger'}
@@ -81,7 +81,7 @@ const FollowUpQuestions = ({ questions, onComplete }) => {
                 className="flex-fill"
                 onClick={() => handleAnswer(question.id, 'no')}
               >
-                ✗ No
+                No
               </Button>
             </div>
           )}
@@ -121,7 +121,7 @@ const FollowUpQuestions = ({ questions, onComplete }) => {
             onClick={handlePrevious}
             disabled={currentQuestion === 0}
           >
-            ← Previous
+            Previous
           </Button>
 
           <Button
@@ -129,7 +129,7 @@ const FollowUpQuestions = ({ questions, onComplete }) => {
             onClick={handleNext}
             disabled={!isAnswered}
           >
-            {currentQuestion === questions.length - 1 ? 'Complete Assessment' : 'Next →'}
+            {currentQuestion === questions.length - 1 ? 'Complete Assessment' : 'Next '}
           </Button>
         </div>
 
@@ -142,7 +142,7 @@ const FollowUpQuestions = ({ questions, onComplete }) => {
                 style={{
                   flex: 1,
                   height: '4px',
-                  backgroundColor: index <= currentQuestion ? '#0d6efd' : '#e9ecef',
+                  backgroundColor: index <= currentQuestion ? '#0f766e' : '#e3ebe7',
                   borderRadius: '2px',
                   transition: 'background-color 0.3s ease'
                 }}

@@ -37,37 +37,31 @@ const InviteFamilyModal = ({ show, onHide, onSuccess }) => {
       key: 'viewRecords',
       label: 'View Medical Records',
       description: 'Can view all your medical documents and history',
-      icon: '📄'
     },
     {
       key: 'manageAppointments',
       label: 'Manage Appointments',
       description: 'Can book, reschedule, and cancel appointments on your behalf',
-      icon: '📅'
     },
     {
       key: 'viewAssessments',
       label: 'View Health Assessments',
       description: 'Can see symptom assessments and AI health recommendations',
-      icon: '🩺'
     },
     {
       key: 'manageMedications',
       label: 'Manage Medications',
       description: 'Can add, update, and track your medications',
-      icon: '💊'
     },
     {
       key: 'uploadRecords',
       label: 'Upload Medical Records',
       description: 'Can upload new medical documents on your behalf',
-      icon: '📤'
     },
     {
       key: 'emergencyContact',
       label: 'Emergency Contact',
       description: 'Will be notified in case of medical emergencies',
-      icon: '🚨'
     }
   ];
 
@@ -239,9 +233,6 @@ const InviteFamilyModal = ({ show, onHide, onSuccess }) => {
                       label={
                         <div>
                           <div className="d-flex align-items-center mb-1">
-                            <span className="me-2" style={{ fontSize: '1.2rem' }}>
-                              {option.icon}
-                            </span>
                             <strong>{option.label}</strong>
                           </div>
                           <small className="text-muted d-block">

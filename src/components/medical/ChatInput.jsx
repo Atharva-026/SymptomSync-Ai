@@ -54,7 +54,7 @@ const ChatInput = ({ onSubmit }) => {
         </Form>
 
         <div className="mt-3 text-muted small">
-          💡 <strong>Tip:</strong> Be as specific as possible. Include when symptoms started, severity, and any changes.
+          <strong>Tip:</strong> Be as specific as possible. Include when symptoms started, severity, and any changes.
         </div>
       </Card.Body>
     </Card>

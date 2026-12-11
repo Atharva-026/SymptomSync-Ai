@@ -151,21 +151,7 @@ const ManagePatientPage = () => {
             <Row className="align-items-center">
               <Col md={8}>
                 <div className="d-flex align-items-center">
-                  <div 
-                    className="patient-avatar me-3"
-                    style={{
-                      width: '80px',
-                      height: '80px',
-                      borderRadius: '50%',
-                      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: 'white',
-                      fontSize: '2rem',
-                      fontWeight: 'bold'
-                    }}
-                  >
+                  <div className="patient-avatar me-3" aria-hidden="true">
                     {patientInfo.name?.charAt(0).toUpperCase()}
                   </div>
                   <div>
@@ -208,7 +194,7 @@ const ManagePatientPage = () => {
                 onClick={handleBookAppointment}
               >
                 <Card.Body>
-                  <FaCalendarAlt className="mb-3" style={{ fontSize: '2.5rem', color: '#0d6efd' }} />
+                  <FaCalendarAlt className="mb-3" style={{ fontSize: '2.5rem', color: 'var(--ss-accent)' }} />
                   <h5>Book Appointment</h5>
                   <p className="text-muted small mb-0">
                     Schedule a doctor consultation
@@ -225,7 +211,7 @@ const ManagePatientPage = () => {
                 onClick={handleUploadRecord}
               >
                 <Card.Body>
-                  <FaFileAlt className="mb-3" style={{ fontSize: '2.5rem', color: '#198754' }} />
+                  <FaFileAlt className="mb-3" style={{ fontSize: '2.5rem', color: 'var(--ss-accent)' }} />
                   <h5>Upload Record</h5>
                   <p className="text-muted small mb-0">
                     Add medical documents
@@ -242,7 +228,7 @@ const ManagePatientPage = () => {
                 onClick={() => setActiveTab('assessments')}
               >
                 <Card.Body>
-                  <FaStethoscope className="mb-3" style={{ fontSize: '2.5rem', color: '#dc3545' }} />
+                  <FaStethoscope className="mb-3" style={{ fontSize: '2.5rem', color: 'var(--ss-accent)' }} />
                   <h5>View Assessments</h5>
                   <p className="text-muted small mb-0">
                     Check health assessments
@@ -391,7 +377,7 @@ const OverviewTab = ({ patientInfo, permissions, appointments, assessments, medi
             {Object.entries(permissions).map(([key, value]) => (
               value && (
                 <div key={key} className="mb-2">
-                  ✓ {key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                  {key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
                 </div>
               )
             ))}
@@ -463,11 +449,11 @@ const AssessmentsTab = ({ assessments }) => {
 };
 
 const RECORD_TYPE_LABELS = {
-  lab_report: '🧪 Lab Report',
-  prescription: '💊 Prescription',
-  scan: '🔬 Scan',
-  xray: '🦴 X-Ray',
-  other: '📄 Other',
+  lab_report: 'Lab Report',
+  prescription: 'Prescription',
+  scan: 'Scan',
+  xray: 'X-Ray',
+  other: 'Other',
 };
 
 const MedicalRecordsTab = ({ records }) => {
