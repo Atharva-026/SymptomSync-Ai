@@ -9,6 +9,7 @@ import PatientDetailsModal from '../components/doctor/PatientDetailsModal';
 import VideoRoom from '../components/video/VideoRoom';
 import QRScannerModal from '../components/medical/QRScanner';
 import ScannedRecordView from '../components/medical/ScannedRecordView';
+import DoctorEarnings from '../components/finance/DoctorEarnings';
 import videoService from '../utils/videoService';
 import appointmentService from '../services/appointmentService';
 
@@ -183,10 +184,13 @@ const DoctorDashboard = () => {
       )}
 
       {/* Quick Actions */}
-      <div className="mb-4 text-center">
+      <div className="mb-4 d-flex justify-content-center gap-3 flex-wrap">
         <Button variant="outline-primary" size="lg" onClick={() => setShowQRScanner(true)}>
           <FaQrcode className="me-2" />
           Scan Patient Medical Record
+        </Button>
+        <Button variant="outline-success" size="lg" onClick={() => setView('earnings')}>
+          Earnings and fees
         </Button>
       </div>
 
@@ -288,7 +292,9 @@ const DoctorDashboard = () => {
       <Header />
       <Container fluid className="py-4" style={{ backgroundColor: '#f8f9fa', minHeight: '100vh' }}>
         <Container>
-          {view === 'home' ? renderHome() : renderVideoCall()}
+          {view === 'home' && renderHome()}
+          {view === 'video' && renderVideoCall()}
+          {view === 'earnings' && <DoctorEarnings onBack={() => setView('home')} />}
         </Container>
       </Container>
 

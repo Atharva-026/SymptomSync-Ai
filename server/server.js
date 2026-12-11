@@ -19,6 +19,7 @@ const medicalRecordRoutes = require('./routes/medicalRecords');
 const familyAccessRoutes = require('./routes/familyAccess'); // Family Access Routes
 const providerRoutes = require('./routes/providers');
 const chatRoutes = require('./routes/chat');
+const financeRoutes = require('./routes/finance');
 
 const app = express();
 
@@ -44,6 +45,7 @@ app.use('/api/appointments', appointmentRoutes);
 app.use('/api/assessments', assessmentRoutes);
 app.use('/api/providers', providerRoutes);
 app.use('/api/chat', chatRoutes);
+app.use('/api/finance', financeRoutes);
 
 // NOTE: there is intentionally no static /uploads route. Medical files are
 // stored encrypted in MongoDB (GridFS) and are only served, decrypted, through

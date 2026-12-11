@@ -84,6 +84,11 @@ const userSchema = new mongoose.Schema({
   experience: {
     type: Number
   },
+  consultationFee: {
+    type: Number,
+    min: 1,
+    max: 100000
+  },
   
   // Family Access Fields
   familyMembers: [familyMemberSchema],

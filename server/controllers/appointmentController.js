@@ -1,6 +1,7 @@
 const Appointment = require('../models/Appointment');
 const Assessment = require('../models/Assessment');
 const User = require('../models/User');
+const financeService = require('../services/financeService');
 const { sendEmail } = require('../services/emailService');
 const { emitNotification } = require('../socket/socketHandler');
 
@@ -51,6 +52,15 @@ exports.createAppointment = async (req, res) => {
       consultationType: 'video'
     });
 
+    // Create the invoice. If that fails, roll the booking back so the two never disagree.
+    let invoice;
+    try {
+      invoice = await financeService.createInvoiceForAppointment(appointment);
+    } catch (invoiceError) {
+      await Appointment.deleteOne({ _id: appointment._id });
+      throw invoiceError;
+    }
+
     // Populate patient and doctor details
     await appointment.populate('patient', 'name email');
     await appointment.populate('doctor', 'name email specialty');
@@ -99,7 +109,8 @@ exports.createAppointment = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      data: appointment
+      data: appointment,
+      invoice
     });
   } catch (error) {
     console.error(error);
@@ -250,23 +261,26 @@ exports.cancelAppointment = async (req, res) => {
     const appointment = await Appointment.findById(req.params.id);
 
     if (!appointment) {
-      return res.status(404).json({
-        success: false,
-        message: 'Appointment not found'
-      });
+      return res.status(404).json({ success: false, message: 'Appointment not found' });
+    }
+
+    const uid = req.user.id;
+    if (appointment.patient.toString() !== uid && appointment.doctor.toString() !== uid) {
+      return res.status(403).json({ success: false, message: 'Not authorized to cancel this appointment' });
+    }
+    if (appointment.status === 'completed') {
+      return res.status(400).json({ success: false, message: 'Completed appointments cannot be cancelled' });
     }
 
     appointment.status = 'cancelled';
     await appointment.save();
 
-    res.status(200).json({
-      success: true,
-      message: 'Appointment cancelled successfully'
-    });
+    await financeService
+      .onAppointmentCancelled(appointment._id)
+      .catch((err) => console.error('Invoice update failed:', err.message));
+
+    res.status(200).json({ success: true, message: 'Appointment cancelled successfully' });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: 'Server error'
-    });
+    res.status(500).json({ success: false, message: 'Server error' });
   }
 };

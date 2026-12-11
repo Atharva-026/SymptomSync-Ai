@@ -8,6 +8,8 @@ import doctorService from '../../services/doctorService';
 import assessmentService from '../../services/assessmentService';
 import chatService from '../../services/chatService';
 import BriefPreview from './BriefPreview';
+import PayInvoiceModal from '../finance/PayInvoiceModal';
+import { inr } from '../../utils/format';
 
 const timeSlots = {
   morning: ['9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM'],
@@ -26,6 +28,8 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
   const [bookingStep, setBookingStep] = useState('select-doctor');
   const [isBooking, setIsBooking] = useState(false);
   const [error, setError] = useState('');
+  const [invoice, setInvoice] = useState(null);
+  const [showPay, setShowPay] = useState(false);
 
   // Doctor brief: built from the patient's chat, shared only with consent
   const [brief, setBrief] = useState(null);
@@ -111,7 +115,7 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
         assessmentId = assessment._id;
       }
 
-      await createAppointment({
+      const created = await createAppointment({
         doctorId: selectedDoctor._id,
         assessmentId,
         date: selectedDate.toLocaleDateString('en-CA'), // YYYY-MM-DD in local time
@@ -120,15 +124,10 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
         riskLevel: riskLevel || 0
       });
 
+      setInvoice(created?.invoice || null);
       setBriefWasShared(sharing);
       setIsBooking(false);
       setBookingStep('confirmed');
-
-      if (onBookingComplete) {
-        setTimeout(() => {
-          onBookingComplete({ doctor: selectedDoctor, date: selectedDate, time: selectedTime });
-        }, 2500);
-      }
     } catch (err) {
       console.error('Booking error:', err);
       setError(typeof err === 'string' ? err : err?.message || 'Failed to book appointment. Please try again.');
@@ -203,6 +202,22 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
             </Alert>
           )}
 
+          {invoice && (
+            <Alert variant={invoice.status === 'paid' ? 'success' : 'warning'} className="mb-3 text-start">
+              <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <strong>Invoice {invoice.invoiceNumber}</strong>
+                  <div>{invoice.status === 'paid' ? 'Paid' : `Amount due: ${inr(invoice.total)}`}</div>
+                </div>
+                {invoice.status !== 'paid' && (
+                  <Button variant="primary" onClick={() => setShowPay(true)}>
+                    Pay now
+                  </Button>
+                )}
+              </div>
+            </Alert>
+          )}
+
           <Alert variant="info" className="mb-4">
             <strong>📧 Confirmation sent!</strong> We've sent the appointment details to your email.
           </Alert>
@@ -210,6 +225,12 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
           <Button variant="outline-primary" onClick={handleBackToDashboard}>
             Back to Dashboard
           </Button>
+          <PayInvoiceModal
+            show={showPay}
+            invoice={invoice}
+            onHide={() => setShowPay(false)}
+            onPaid={(updated) => setInvoice((prev) => ({ ...prev, ...updated }))}
+          />
         </Card.Body>
       </Card>
     );
@@ -280,7 +301,7 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
                             </div>
                             <div className="d-flex justify-content-between align-items-center">
                               <Badge bg="success">Available</Badge>
-                              <small className="text-muted">${doctor.consultationFee || 50}</small>
+                              <small className="text-muted">{inr(doctor.consultationFee || 500)}</small>
                             </div>
                           </Col>
                         </Row>
@@ -422,7 +443,7 @@ const BookingInterface = ({ assessmentData, riskLevel, conversationId, onBooking
                     Booking...
                   </>
                 ) : (
-                  `Confirm Appointment - $${selectedDoctor.consultationFee || 50}`
+                  `Confirm Appointment - ${inr(selectedDoctor.consultationFee || 500)}`
                 )}
               </Button>
             </div>

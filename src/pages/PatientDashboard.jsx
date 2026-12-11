@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import MedicalRecordsDashboard from '../components/medical/MedicalRecordsDashboard';
 import ChatAssistant from '../components/chat/ChatAssistant';
 import BookingInterface from '../components/patient/BookingInterface';
+import PatientBilling from '../components/finance/PatientBilling';
 import VideoRoom from '../components/video/VideoRoom';
 import Header from '../components/layout/Header';
 import videoService from '../utils/videoService';
@@ -161,6 +162,9 @@ const PatientDashboard = () => {
               <ListGroup.Item action onClick={() => setActiveTab('records')}>
                 📄 Medical Records
               </ListGroup.Item>
+              <ListGroup.Item action onClick={() => setView('billing')}>
+                Billing and invoices
+              </ListGroup.Item>
               <ListGroup.Item action onClick={logout}>
                 <FaSignOutAlt className="me-2" /> Logout
               </ListGroup.Item>
@@ -224,6 +228,7 @@ const PatientDashboard = () => {
             </>
           )}
           {view === 'chat' && renderChat()}
+          {view === 'billing' && <PatientBilling onBack={() => setView('home')} />}
           {view === 'booking' && renderBooking()}
           {view === 'video' && renderVideoCall()}
         </Container>

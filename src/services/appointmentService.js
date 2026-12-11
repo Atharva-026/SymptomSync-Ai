@@ -4,7 +4,7 @@ const appointmentService = {
   createAppointment: async (appointmentData) => {
     try {
       const response = await api.post('/appointments', appointmentData);
-      return response.data.data;
+      return { ...response.data.data, invoice: response.data.invoice };
     } catch (error) {
       throw error.response?.data?.message || 'Failed to create appointment';
     }
