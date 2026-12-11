@@ -12,7 +12,7 @@ class VideoService {
       // Jitsi doesn't require API calls - just use the URL
       const roomUrl = `https://meet.jit.si/${roomName}`;
       
-      console.log('✅ Jitsi room created');
+      console.log('Jitsi room created');
       console.log('   Room name:', roomName);
       console.log('   Room URL:', roomUrl);
       
@@ -22,7 +22,7 @@ class VideoService {
       };
       
     } catch (error) {
-      console.error('❌ Error creating room:', error);
+      console.error('Error creating room:', error);
       throw error;
     }
   }
@@ -33,7 +33,7 @@ class VideoService {
 
   async deleteRoom(roomName) {
     // Jitsi rooms auto-delete when empty
-    console.log('✅ Jitsi room will auto-delete when empty');
+    console.log('Jitsi room will auto-delete when empty');
     return true;
   }
 }

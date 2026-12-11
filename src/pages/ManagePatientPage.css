@@ -1,24 +1,18 @@
-.manage-patient-page {
-      background: #f8f9fa;
-      min-height: 100vh;
-    }
+.manage-patient-page { min-height: 100vh; }
 
-    .quick-action-card {
-      cursor: pointer;
-      transition: all 0.3s;
-      border: 2px solid transparent;
-    }
+.quick-action-card { cursor: pointer; border: 1px solid var(--ss-border); }
+.quick-action-card:hover { border-color: var(--ss-accent); box-shadow: var(--ss-shadow); transform: none; }
 
-    .quick-action-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-      border-color: #0d6efd;
-    }
-
-    .patient-avatar {
-      transition: transform 0.3s;
-    }
-
-    .patient-avatar:hover {
-      transform: scale(1.05);
-    }
+.patient-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ss-accent-soft);
+  color: var(--ss-accent);
+  font-size: 1.6rem;
+  font-weight: 650;
+  flex-shrink: 0;
+}

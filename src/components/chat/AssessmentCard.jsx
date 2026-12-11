@@ -3,9 +3,9 @@ import { Button } from 'react-bootstrap';
 import { FaCalendarAlt, FaFlag, FaUserMd } from 'react-icons/fa';
 
 const RISK = {
-  low: { label: 'Low risk', bg: '#e7f6ec', color: '#067647', bar: '#12b76a' },
-  moderate: { label: 'Moderate risk', bg: '#e8f1fe', color: '#175cd3', bar: '#2e90fa' },
-  high: { label: 'High risk', bg: '#fff4e5', color: '#b54708', bar: '#f79009' },
+  low: { label: 'Low risk', bg: '#e4f4ea', color: '#166534', bar: '#16a34a' },
+  moderate: { label: 'Moderate risk', bg: '#e3f1f8', color: '#075985', bar: '#0284c7' },
+  high: { label: 'High risk', bg: '#fdf1dc', color: '#92400e', bar: '#d97706' },
   emergency: { label: 'Emergency', bg: '#fdecea', color: '#b42318', bar: '#f04438' }
 };
 

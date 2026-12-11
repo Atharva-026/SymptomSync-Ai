@@ -1,299 +1,160 @@
 import React, { useState } from 'react';
-import { Container, Row, Col, Card, Modal } from 'react-bootstrap';
-import { 
-  FaRobot, 
-  FaUsers, 
-  FaVideo, 
-  FaFileMedical, 
-  FaShieldAlt, 
-  FaChartLine,
-  FaExternalLinkAlt,
-  FaDollarSign,
-  FaHospital,
-  FaUserMd,
-  FaHandHoldingHeart,
-  FaComments,
-  FaQrcode,
-  FaCalendarAlt,
-  FaBell
+import { Container, Row, Col, Modal, Button } from 'react-bootstrap';
+import {
+  FaRobot, FaUserFriends, FaVideo, FaFileMedical, FaShieldAlt,
+  FaComments, FaQrcode, FaCalendarAlt, FaBell, FaExpand
 } from 'react-icons/fa';
+import Header from '../components/layout/Header';
 import './AboutPage.css';
 
+const features = [
+  {
+    icon: <FaRobot aria-hidden="true" />,
+    title: 'AI symptom assessment',
+    desc: 'Symptoms are analysed through a guided conversation, producing a risk score and recommendations intended as decision support.'
+  },
+  {
+    icon: <FaComments aria-hidden="true" />,
+    title: 'Conversational interface',
+    desc: 'Patients describe symptoms in their own words and answer follow-up questions in a chat.'
+  },
+  {
+    icon: <FaFileMedical aria-hidden="true" />,
+    title: 'Medical records',
+    desc: 'Patients upload and organise their medical records in one place.'
+  },
+  {
+    icon: <FaQrcode aria-hidden="true" />,
+    title: 'QR and link sharing',
+    desc: 'Records can be shared with doctors and family through a QR code or a tokenised link.'
+  },
+  {
+    icon: <FaCalendarAlt aria-hidden="true" />,
+    title: 'Appointments',
+    desc: 'Patients book consultations with doctors, and doctors manage their appointment queue.'
+  },
+  {
+    icon: <FaUserFriends aria-hidden="true" />,
+    title: 'Family access',
+    desc: 'Family members can be invited to help manage a patient\u2019s care, with permissions set per person.'
+  },
+  {
+    icon: <FaBell aria-hidden="true" />,
+    title: 'Email notifications',
+    desc: 'Email updates for appointments and family access requests.'
+  },
+  {
+    icon: <FaVideo aria-hidden="true" />,
+    title: 'Video consultations',
+    desc: 'Patients and doctors meet by video from within the dashboard.'
+  }
+];
+
 const AboutPage = () => {
-  const [hoveredCard, setHoveredCard] = useState(null);
   const [showArchitecture, setShowArchitecture] = useState(false);
 
-  const marketResearch = [
-    {
-      icon: <FaChartLine />,
-      title: "Telemedicine Market",
-      link: "https://www.grandviewresearch.com/industry-analysis/telemedicine-industry",
-      summary: "$285B projected by 2030 with 17-20% CAGR. Post-COVID adoption now normalized globally.",
-      color: "#10b981"
-    },
-    {
-      icon: <FaRobot />,
-      title: "AI in Healthcare",
-      link: "https://www.marketsandmarkets.com/Market-Reports/artificial-intelligence-healthcare-market-54679303.html",
-      summary: "$187B by 2030. Major growth in risk prediction, symptom triage, and decision support systems.",
-      color: "#3b82f6"
-    },
-    {
-      icon: <FaHandHoldingHeart />,
-      title: "Elderly Care Market",
-      link: "https://www.who.int/news-room/fact-sheets/detail/ageing-and-health",
-      summary: "By 2050, 1 in 6 people will be 65+. Growing need for family-assisted digital health solutions.",
-      color: "#8b5cf6"
-    },
-    {
-      icon: <FaHospital />,
-      title: "Competitor Analysis",
-      link: "https://www.practo.com",
-      summary: "Major players focus on booking/video. Gap exists in AI triage, family access, and QR sharing.",
-      color: "#f59e0b"
-    }
-  ];
-
-  const features = [
-    {
-      icon: <FaRobot />,
-      title: "AI-Powered Symptom Analysis",
-      desc: "Conversational AI engine analyzes symptoms through natural language processing and generates risk scores (0-100%)"
-    },
-    {
-      icon: <FaComments />,
-      title: "Interactive Chat Interface",
-      desc: "Natural conversational flow for symptom reporting, making healthcare accessible to all age groups"
-    },
-    {
-      icon: <FaFileMedical />,
-      title: "Smart EHR with AI Analysis",
-      desc: "Secure storage of medical records with AI-powered analysis of X-rays, lab reports, and prescriptions"
-    },
-    {
-      icon: <FaQrcode />,
-      title: "QR Code Medical Sharing",
-      desc: "Instant, tokenized sharing of medical records with doctors and family via secure QR codes"
-    },
-    {
-      icon: <FaCalendarAlt />,
-      title: "Risk-Based Scheduling",
-      desc: "Automatic doctor appointment booking for moderate to high-risk assessments with priority queuing"
-    },
-    {
-      icon: <FaUsers />,
-      title: "Family Access System",
-      desc: "Permission-based caregiver access allowing elderly patients to receive family-assisted healthcare management"
-    },
-    {
-      icon: <FaBell />,
-      title: "Email Notification System",
-      desc: "Real-time alerts for appointments, risk assessments, family access requests, and emergency situations"
-    },
-    {
-      icon: <FaVideo />,
-      title: "Secure Video Consultations",
-      desc: "Low-latency video calls powered by Jitsi API for real-time doctor-patient interactions"
-    }
-  ];
-
-  const businessModels = [
-    {
-      icon: <FaDollarSign />,
-      title: "Freemium Model",
-      desc: "Basic features free, advanced AI diagnostics premium"
-    },
-    {
-      icon: <FaHospital />,
-      title: "B2B Hospital SaaS",
-      desc: "Enterprise licensing for clinics and healthcare systems"
-    },
-    {
-      icon: <FaUsers />,
-      title: "Caregiver Premium",
-      desc: "Advanced family dashboard with analytics and alerts"
-    }
-  ];
-
   return (
-    <div className="about-page-new">
-      {/* Hero Section */}
-      <div className="hero-section">
-        <Container>
-          <div className="hero-content">
-            <h1 className="hero-title">SymptomSync AI</h1>
-            <p className="hero-subtitle">
-              An intelligent telemedicine platform combining AI-powered symptom analysis, 
-              conversational healthcare assistance, and family-centric care management. 
-              Empowering patients with instant risk assessment, secure medical record sharing, 
-              and seamless doctor consultations—all in one unified platform.
+    <div className="about-page">
+      <Header />
+
+      <main id="main-content">
+        <section className="about-hero" aria-labelledby="about-title">
+          <Container>
+            <span className="ss-eyebrow">About</span>
+            <h1 id="about-title">A single place for symptoms, consultations and records</h1>
+            <p>
+              SymptomSync AI is a healthcare platform for patients, doctors and family
+              caregivers. It combines an AI symptom assistant, appointment booking, video
+              consultations, medical records and family access.
             </p>
-          </div>
-        </Container>
-      </div>
-
-      <Container className="py-5">
-        {/* Key Features Grid */}
-        <section className="section-features mb-5">
-          <h2 className="section-title">Core Features</h2>
-          <Row className="g-4">
-            {features.map((feature, idx) => (
-              <Col md={6} lg={3} key={idx}>
-                <Card 
-                  className="feature-card-new"
-                  onMouseEnter={() => setHoveredCard(`feature-${idx}`)}
-                  onMouseLeave={() => setHoveredCard(null)}
-                  style={{
-                    transform: hoveredCard === `feature-${idx}` ? 'translateY(-10px)' : 'translateY(0)',
-                    transition: 'all 0.3s ease'
-                  }}
-                >
-                  <Card.Body>
-                    <div className="feature-icon">{feature.icon}</div>
-                    <h6 className="feature-title">{feature.title}</h6>
-                    <p className="feature-desc">{feature.desc}</p>
-                  </Card.Body>
-                </Card>
-              </Col>
-            ))}
-          </Row>
+          </Container>
         </section>
 
-        {/* Architecture Diagram */}
-        <section className="section-architecture mb-5">
-          <h2 className="section-title">System Architecture</h2>
-          <Card 
-            className="architecture-card" 
-            onClick={() => setShowArchitecture(true)}
-            style={{ cursor: 'pointer' }}
-          >
-            <Card.Body className="p-0">
-              <div className="architecture-wrapper">
-                <img 
-                  src="/architecture-diagram.png" 
-                  alt="SymptomSync AI Architecture" 
-                  className="architecture-img"
-                />
-                <div className="architecture-overlay">
-                  <p className="architecture-caption">
-                    🔍 Click to view full architecture diagram
-                  </p>
-                </div>
-              </div>
-            </Card.Body>
-          </Card>
-        </section>
-
-        {/* Market Research */}
-        <section className="section-market mb-5">
-          <h2 className="section-title">Market Research & Validation</h2>
-          <Row className="g-4">
-            {marketResearch.map((research, idx) => (
-              <Col md={6} lg={3} key={idx}>
-                <a 
-                  href={research.link} 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="market-card-link"
-                >
-                  <Card 
-                    className="market-card"
-                    style={{ borderTop: `4px solid ${research.color}` }}
-                    onMouseEnter={() => setHoveredCard(`market-${idx}`)}
-                    onMouseLeave={() => setHoveredCard(null)}
-                  >
-                    <Card.Body>
-                      <div 
-                        className="market-icon" 
-                        style={{ color: research.color }}
-                      >
-                        {research.icon}
-                      </div>
-                      <h6 className="market-title">
-                        {research.title}
-                        <FaExternalLinkAlt className="external-icon" />
-                      </h6>
-                      <p className="market-summary">{research.summary}</p>
-                    </Card.Body>
-                  </Card>
-                </a>
-              </Col>
-            ))}
-          </Row>
-
-          {/* Market Summary */}
-          <Card className="market-summary-card mt-4">
-            <Card.Body>
-              <h5 className="mb-3">📊 Market Opportunity</h5>
-              <p className="text-muted mb-0">
-                The global telemedicine market is projected to exceed <strong>$285 billion by 2030</strong>, 
-                growing at over 17% CAGR. AI in healthcare will reach <strong>$187 billion by 2030</strong>, 
-                driven by predictive risk assessment demand. With the elderly population rapidly increasing, 
-                there's a critical need for <strong>family-assisted digital healthcare</strong>. Current platforms 
-                lack integrated AI triage and caregiver systems—<strong>SymptomSync AI fills this gap</strong>.
-              </p>
-            </Card.Body>
-          </Card>
-        </section>
-
-        {/* Business Model */}
-        <section className="section-business">
-          <h2 className="section-title">Revenue Models</h2>
-          <Row className="g-4">
-            {businessModels.map((model, idx) => (
-              <Col md={4} key={idx}>
-                <Card className="business-card">
-                  <Card.Body className="text-center">
-                    <div className="business-icon">{model.icon}</div>
-                    <h5 className="business-title">{model.title}</h5>
-                    <p className="business-desc">{model.desc}</p>
-                  </Card.Body>
-                </Card>
-              </Col>
-            ))}
-          </Row>
-
-          {/* Competitive Advantage */}
-          <Card className="advantage-card mt-4">
-            <Card.Body>
-              <h5 className="mb-3">🎯 Competitive Advantage</h5>
-              <Row>
-                <Col md={6}>
-                  <div className="advantage-item">
-                    <strong>Existing Apps:</strong> Basic booking + video calls
-                  </div>
-                  <div className="advantage-item">
-                    <strong>Practo, 1mg, Apollo:</strong> No AI risk scoring
-                  </div>
+        <section className="about-section" aria-labelledby="features-title">
+          <Container>
+            <h2 id="features-title" className="about-heading">Features</h2>
+            <Row className="g-4">
+              {features.map((feature) => (
+                <Col sm={6} lg={3} key={feature.title}>
+                  <article className="about-card">
+                    <span className="ss-icon-tile">{feature.icon}</span>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.desc}</p>
+                  </article>
                 </Col>
-                <Col md={6}>
-                  <div className="advantage-item advantage-ours">
-                    <strong>SymptomSync AI:</strong> AI triage + Family access
-                  </div>
-                  <div className="advantage-item advantage-ours">
-                    <strong>Our Edge:</strong> QR sharing + Elder-care focus
-                  </div>
-                </Col>
-              </Row>
-            </Card.Body>
-          </Card>
+              ))}
+            </Row>
+          </Container>
         </section>
-      </Container>
 
-      {/* Architecture Modal */}
-      <Modal 
-        show={showArchitecture} 
-        onHide={() => setShowArchitecture(false)}
-        size="xl"
-        centered
-      >
+        <section className="about-section about-band" aria-labelledby="safety-title">
+          <Container>
+            <Row className="g-4 align-items-start">
+              <Col lg={4}>
+                <h2 id="safety-title" className="about-heading mb-2">Safety and privacy</h2>
+                <p className="text-muted mb-0">
+                  How the platform treats AI output and patient data.
+                </p>
+              </Col>
+              <Col lg={8}>
+                <ul className="about-list">
+                  <li>
+                    <FaShieldAlt aria-hidden="true" />
+                    <span>
+                      <strong>Decision support, not diagnosis.</strong> AI output helps people
+                      decide what to do next. It does not replace a doctor.
+                    </span>
+                  </li>
+                  <li>
+                    <FaShieldAlt aria-hidden="true" />
+                    <span>
+                      <strong>Consent-based sharing.</strong> Assessment briefs and records are
+                      shared with a doctor or family member only with the patient&rsquo;s consent.
+                    </span>
+                  </li>
+                  <li>
+                    <FaShieldAlt aria-hidden="true" />
+                    <span>
+                      <strong>In an emergency, call 112.</strong> Do not wait for an online
+                      assessment or appointment.
+                    </span>
+                  </li>
+                </ul>
+              </Col>
+            </Row>
+          </Container>
+        </section>
+
+        <section className="about-section" aria-labelledby="architecture-title">
+          <Container>
+            <h2 id="architecture-title" className="about-heading">System architecture</h2>
+            <p className="text-muted mb-3">
+              The diagram shows how the frontend, backend services and data stores fit together.
+            </p>
+            <div className="about-diagram">
+              <img src="/architecture-diagram.png" alt="SymptomSync AI system architecture diagram" />
+              <Button
+                variant="outline-secondary"
+                size="sm"
+                className="about-diagram-btn"
+                onClick={() => setShowArchitecture(true)}
+              >
+                <FaExpand className="me-2" aria-hidden="true" />
+                View full size
+              </Button>
+            </div>
+          </Container>
+        </section>
+      </main>
+
+      <Modal show={showArchitecture} onHide={() => setShowArchitecture(false)} size="xl" centered>
         <Modal.Header closeButton>
-          <Modal.Title>SymptomSync AI - System Architecture</Modal.Title>
+          <Modal.Title>System architecture</Modal.Title>
         </Modal.Header>
         <Modal.Body className="p-0">
-          <img 
-            src="/architecture-diagram.png" 
-            alt="Full Architecture Diagram" 
+          <img
+            src="/architecture-diagram.png"
+            alt="Full system architecture diagram"
             style={{ width: '100%', height: 'auto' }}
           />
         </Modal.Body>

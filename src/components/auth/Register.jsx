@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Container, Row, Col, Card, Form, Button, Alert, Spinner } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import Header from '../layout/Header';
 import { FaUser, FaEnvelope, FaLock, FaUserMd, FaUserInjured } from 'react-icons/fa';
 
 const Register = () => {
@@ -9,12 +10,6 @@ const Register = () => {
   const { register } = useAuth();
 
   // apply white background while on registration page
-  React.useEffect(() => {
-    document.body.classList.add('register-page');
-    return () => {
-      document.body.classList.remove('register-page');
-    };
-  }, []);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -97,14 +92,17 @@ const Register = () => {
   };
 
   return (
-    <Container className="mt-5 mb-5">
+    <>
+    <Header />
+    <main id="main-content" className="ss-page">
+    <Container>
       <Row className="justify-content-center">
         <Col md={8} lg={6}>
-          <Card className="shadow-lg border-0">
-            <Card.Body className="p-5">
+          <Card className="border-0">
+            <Card.Body className="p-4 p-md-5">
               <div className="text-center mb-4">
-                <h2 className="h3 mb-2">Create Account</h2>
-                <p className="text-muted">Join SymptomSync AI</p>
+                <h1 className="h3 mb-2">Create an account</h1>
+                <p className="text-muted">Register as a patient or a doctor</p>
               </div>
 
               {error && <Alert variant="danger">{error}</Alert>}
@@ -309,7 +307,7 @@ const Register = () => {
                 <p className="mb-0">
                   Already have an account?{' '}
                   <Link to="/login" className="text-decoration-none fw-bold">
-                    Login here
+                    Log in
                   </Link>
                 </p>
               </div>
@@ -318,6 +316,8 @@ const Register = () => {
         </Col>
       </Row>
     </Container>
+    </main>
+    </>
   );
 };
 

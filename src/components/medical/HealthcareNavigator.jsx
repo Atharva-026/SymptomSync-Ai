@@ -88,7 +88,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
   if (step === 'form') return (
     <Card className="mt-4 border-2 border-primary shadow-sm">
       <Card.Header className="bg-primary text-white">
-        <h6 className="mb-0">🏥 Find Hospitals & Estimate Treatment Cost</h6>
+        <h6 className="mb-0">Find Hospitals & Estimate Treatment Cost</h6>
       </Card.Header>
       <Card.Body>
         {error && <Alert variant="danger" className="py-2 small">{error}</Alert>}
@@ -131,12 +131,12 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
         >
           {loading
             ? <><Spinner size="sm" className="me-2" />Analyzing & Finding Hospitals...</>
-            : '🔍 Find Best Hospitals & Estimate Costs'
+            : 'Find Best Hospitals & Estimate Costs'
           }
         </Button>
 
         <p className="text-muted small text-center mt-2 mb-0">
-          ⚠️ Results are indicative only. Always consult a qualified doctor for medical decisions.
+          Results are indicative only. Always consult a qualified doctor for medical decisions.
         </p>
       </Card.Body>
     </Card>
@@ -150,7 +150,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
       {aiAnalysis && (
         <Card className="mb-3 shadow-sm">
           <Card.Header className="bg-light d-flex justify-content-between align-items-center">
-            <strong>🤖 AI Clinical Assessment</strong>
+            <strong>AI Clinical Assessment</strong>
             <Badge bg={
               aiAnalysis.riskLevel === 'emergency' ? 'danger' :
               aiAnalysis.riskLevel === 'high' ? 'warning' :
@@ -178,7 +178,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
               <Col md={6}>
                 {aiAnalysis.redFlags?.length > 0 && (
                   <Alert variant="danger" className="py-2 mb-2 small">
-                    <strong>🚨 Red Flags:</strong>
+                    <strong>Red Flags:</strong>
                     <ul className="mb-0 mt-1 ps-3">
                       {aiAnalysis.redFlags.map((f, i) => <li key={i}>{f}</li>)}
                     </ul>
@@ -203,7 +203,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
       {providers.length > 0 && (
         <Card className="mb-3 shadow-sm">
           <Card.Header className="bg-light d-flex justify-content-between align-items-center">
-            <strong>🏥 Recommended Hospitals in {city}</strong>
+            <strong>Recommended Hospitals in {city}</strong>
             <Badge bg="secondary">{providers.length} found</Badge>
           </Card.Header>
           <Card.Body className="p-0">
@@ -216,7 +216,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
                   <Col md={7}>
                     <div className="d-flex align-items-center gap-2 flex-wrap">
                       <strong>{i + 1}. {h.name}</strong>
-                      {h.nabh && <Badge bg="success" className="small">NABH ✓</Badge>}
+                      {h.nabh && <Badge bg="success" className="small">NABH</Badge>}
                       <Badge
                         bg={getTierColor(h.tier)}
                         text={getTierText(h.tier)}
@@ -226,8 +226,8 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
                       </Badge>
                     </div>
                     <div className="text-muted small mt-1">
-                      📍 {h.distance} &nbsp;|&nbsp;
-                      ⭐ {h.rating} &nbsp;|&nbsp;
+                      {h.distance} &nbsp;|&nbsp;
+                      {h.rating} &nbsp;|&nbsp;
                       Rank Score: {h.rankScore}
                     </div>
                     <div className="mt-1">
@@ -244,7 +244,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
                     </div>
                     {h.sentiment?.summary && (
                       <div className="text-muted small mt-1 fst-italic">
-                        💬 "{h.sentiment.summary}"
+                        "{h.sentiment.summary}"
                       </div>
                     )}
                   </Col>
@@ -261,7 +261,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
                     </Badge>
                     {h.sentiment?.score != null && (
                       <div className="text-muted small mt-1">
-                        😊 {Math.round(h.sentiment.score * 100)}% positive reviews
+                        {Math.round(h.sentiment.score * 100)}% positive reviews
                       </div>
                     )}
                   </Col>
@@ -279,7 +279,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
       {costEstimate && (
         <Card className="mb-3 shadow-sm">
           <Card.Header className="bg-light d-flex justify-content-between align-items-center">
-            <strong>💰 Treatment Cost Estimate — {city}</strong>
+            <strong>Treatment Cost Estimate — {city}</strong>
             <Badge bg="secondary" className="text-capitalize">{costEstimate.cityTier} pricing</Badge>
           </Card.Header>
           <Card.Body>
@@ -320,7 +320,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
 
             {costEstimate.comorbidityImpact?.length > 0 && (
               <Alert variant="warning" className="mt-2 py-2 small mb-1">
-                <strong>⚠️ Comorbidity Impact:</strong> {costEstimate.comorbidityImpact.join(', ')}
+                <strong>Comorbidity Impact:</strong> {costEstimate.comorbidityImpact.join(', ')}
               </Alert>
             )}
 
@@ -338,7 +338,7 @@ const HealthcareNavigator = ({ symptoms, riskLevel }) => {
         size="sm"
         onClick={() => { setStep('form'); setAiAnalysis(null); setProviders([]); setCostEstimate(null); }}
       >
-        🔄 Search Again
+        Search Again
       </Button>
     </div>
   );

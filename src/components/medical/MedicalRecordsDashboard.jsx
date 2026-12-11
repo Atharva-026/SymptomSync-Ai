@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { FaFileMedical } from 'react-icons/fa';
 import {
   Container,
   Row,
@@ -94,11 +95,11 @@ const MedicalRecordsDashboard = () => {
 
   const getRecordTypeBadge = (type) => {
     const badges = {
-      lab_report: { bg: 'primary', text: '🧪 Lab Report' },
-      prescription: { bg: 'success', text: '💊 Prescription' },
-      scan: { bg: 'info', text: '🔬 Scan' },
-      xray: { bg: 'warning', text: '🦴 X-Ray' },
-      other: { bg: 'secondary', text: '📄 Other' },
+      lab_report: { bg: 'primary', text: 'Lab Report' },
+      prescription: { bg: 'success', text: 'Prescription' },
+      scan: { bg: 'info', text: 'Scan' },
+      xray: { bg: 'warning', text: 'X-Ray' },
+      other: { bg: 'secondary', text: 'Other' },
     };
     const badge = badges[type] || badges.other;
     return <Badge bg={badge.bg}>{badge.text}</Badge>;
@@ -118,7 +119,7 @@ const MedicalRecordsDashboard = () => {
       {/* Header */}
       <Row className="mb-4">
         <Col>
-          <h2 className="h3 mb-2">📋 My Medical Records</h2>
+          <h2 className="h3 mb-2">My Medical Records</h2>
           <p className="text-muted">
             Upload, store securely, and share your medical documents
           </p>
@@ -159,7 +160,7 @@ const MedicalRecordsDashboard = () => {
       {records.length === 0 ? (
         <Card className="border-0 shadow-sm">
           <Card.Body className="text-center py-5">
-            <div style={{ fontSize: '5rem' }}>📄</div>
+            <div className="ss-empty-icon"><FaFileMedical aria-hidden="true" /></div>
             <h5 className="mb-3">No medical records yet</h5>
             <p className="text-muted mb-4">
               Upload your medical documents to keep them organized and easily share with doctors

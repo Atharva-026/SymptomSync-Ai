@@ -2,19 +2,13 @@ import React, { useState } from 'react';
 import { Container, Row, Col, Card, Form, Button, Alert, Spinner } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import Header from '../layout/Header';
 import { FaEnvelope, FaLock, FaSignInAlt } from 'react-icons/fa';
 
 const Login = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  // set white background for auth page
-  React.useEffect(() => {
-    document.body.classList.add('login-page');
-    return () => {
-      document.body.classList.remove('login-page');
-    };
-  }, []);
 
   const [formData, setFormData] = useState({
     email: '',
@@ -54,14 +48,17 @@ const Login = () => {
   };
 
   return (
-    <Container className="mt-5">
+    <>
+    <Header />
+    <main id="main-content" className="ss-page">
+    <Container>
       <Row className="justify-content-center">
         <Col md={6} lg={5}>
-          <Card className="shadow-lg border-0">
-            <Card.Body className="p-5">
+          <Card className="border-0">
+            <Card.Body className="p-4 p-md-5">
               <div className="text-center mb-4">
-                <h2 className="h3 mb-2">Welcome Back!</h2>
-                <p className="text-muted">Login to SymptomSync AI</p>
+                <h1 className="h3 mb-2">Log in</h1>
+                <p className="text-muted">Access your SymptomSync AI account</p>
               </div>
 
               {error && <Alert variant="danger">{error}</Alert>}
@@ -130,7 +127,7 @@ const Login = () => {
                 <p className="mb-0">
                   Don't have an account?{' '}
                   <Link to="/register" className="text-decoration-none fw-bold">
-                    Register here
+                    Create one
                   </Link>
                 </p>
               </div>
@@ -139,6 +136,8 @@ const Login = () => {
         </Col>
       </Row>
     </Container>
+    </main>
+    </>
   );
 };
 

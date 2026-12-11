@@ -1,18 +1,18 @@
-.fin-stat { border: 1px solid #e4e9f2; border-radius: 12px; padding: 16px 18px; background: #fff; height: 100%; }
-.fin-stat-label { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #667085; font-weight: 700; }
+.fin-stat { border: 1px solid var(--ss-border); border-radius: 12px; padding: 16px 18px; background: #fff; height: 100%; }
+.fin-stat-label { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; font-weight: 700; }
 .fin-stat-value { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
-.fin-stat-sub { font-size: 0.8rem; color: #98a2b3; }
+.fin-stat-sub { font-size: 0.8rem; color: #64748b; }
 
 .fin-chart { display: flex; align-items: stretch; gap: 14px; height: 200px; }
 .fin-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.fin-bar-value { font-size: 0.7rem; color: #667085; height: 18px; white-space: nowrap; }
+.fin-bar-value { font-size: 0.7rem; color: #475569; height: 18px; white-space: nowrap; }
 .fin-bar-track { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
-.fin-bar { width: 70%; max-width: 48px; min-height: 3px; background: #0d6efd; border-radius: 6px 6px 0 0; }
-.fin-bar.empty { background: #dbe3ef; }
+.fin-bar { width: 70%; max-width: 48px; min-height: 3px; background: var(--ss-accent); border-radius: 6px 6px 0 0; }
+.fin-bar.empty { background: var(--ss-border); }
 .fin-bar-label { font-size: 0.75rem; color: #475467; margin-top: 6px; }
 
 .invoice-print-area { font-size: 0.95rem; }
-.invoice-meta { color: #667085; font-size: 0.85rem; }
+.invoice-meta { color: #475569; font-size: 0.85rem; }
 
 @media print {
   body * { visibility: hidden !important; }

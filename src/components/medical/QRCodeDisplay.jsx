@@ -87,7 +87,7 @@ const QRCodeDisplay = ({ show, onHide, record }) => {
       </Modal.Header>
       <Modal.Body>
         <Alert variant="info">
-          <strong>📱 How it works:</strong>
+          <strong>How it works:</strong>
           <ul className="mb-0 mt-2">
             <li>Create a QR code that works for a limited time only</li>
             <li>Your doctor scans it - no account needed</li>
@@ -217,7 +217,7 @@ const QRCodeDisplay = ({ show, onHide, record }) => {
 
         <Alert variant="warning" className="mt-3 mb-0">
           <small>
-            <strong>⚠️ Privacy Notice:</strong> Anyone who scans this QR code can view the
+            <strong>Privacy Notice:</strong> Anyone who scans this QR code can view the
             record until it expires. Only show it to trusted healthcare providers, and use
             "Stop Sharing" if it was seen by the wrong person.
           </small>

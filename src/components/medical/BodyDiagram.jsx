@@ -6,15 +6,15 @@ const BodyDiagram = ({ onSelect }) => {
   const [selectedPart, setSelectedPart] = useState(null);
 
   const bodyParts = [
-    { id: 'head', name: 'Head', emoji: '🧠', color: 'primary' },
-    { id: 'neck', name: 'Neck', emoji: '🦴', color: 'info' },
-    { id: 'chest', name: 'Chest', emoji: '🫁', color: 'danger' },
-    { id: 'abdomen', name: 'Abdomen', emoji: '🫃', color: 'warning' },
-    { id: 'back', name: 'Back', emoji: '🔙', color: 'secondary' },
-    { id: 'left-arm', name: 'Left Arm', emoji: '💪', color: 'success' },
-    { id: 'right-arm', name: 'Right Arm', emoji: '💪', color: 'success' },
-    { id: 'left-leg', name: 'Left Leg', emoji: '🦵', color: 'primary' },
-    { id: 'right-leg', name: 'Right Leg', emoji: '🦵', color: 'primary' },
+    { id: 'head', name: 'Head', color: 'primary' },
+    { id: 'neck', name: 'Neck', color: 'info' },
+    { id: 'chest', name: 'Chest', color: 'danger' },
+    { id: 'abdomen', name: 'Abdomen', color: 'warning' },
+    { id: 'back', name: 'Back', color: 'secondary' },
+    { id: 'left-arm', name: 'Left Arm', color: 'success' },
+    { id: 'right-arm', name: 'Right Arm', color: 'success' },
+    { id: 'left-leg', name: 'Left Leg', color: 'primary' },
+    { id: 'right-leg', name: 'Right Leg', color: 'primary' },
   ];
 
   const handleSelect = (part) => {
@@ -41,9 +41,9 @@ const BodyDiagram = ({ onSelect }) => {
               <button
                 onClick={() => handleSelect(bodyParts[0])}
                 className={`btn ${selectedPart?.id === 'head' ? 'btn-primary' : 'btn-outline-primary'} rounded-circle`}
-                style={{ width: '80px', height: '80px', fontSize: '2rem' }}
+                style={{ width: '80px', height: '80px', fontSize: '0.75rem' }}
               >
-                {bodyParts[0].emoji}
+                {bodyParts[0].name}
               </button>
             </div>
 
@@ -52,9 +52,9 @@ const BodyDiagram = ({ onSelect }) => {
               <button
                 onClick={() => handleSelect(bodyParts[1])}
                 className={`btn ${selectedPart?.id === 'neck' ? 'btn-info' : 'btn-outline-info'}`}
-                style={{ width: '60px', height: '40px', fontSize: '1.5rem' }}
+                style={{ width: '60px', height: '40px', fontSize: '0.75rem' }}
               >
-                {bodyParts[1].emoji}
+                {bodyParts[1].name}
               </button>
             </div>
 
@@ -63,26 +63,26 @@ const BodyDiagram = ({ onSelect }) => {
               <button
                 onClick={() => handleSelect(bodyParts[5])}
                 className={`btn ${selectedPart?.id === 'left-arm' ? 'btn-success' : 'btn-outline-success'}`}
-                style={{ width: '50px', height: '100px', fontSize: '1.5rem' }}
+                style={{ width: '64px', height: '100px', fontSize: '0.75rem' }}
               >
-                {bodyParts[5].emoji}
+                {bodyParts[5].name}
               </button>
 
               {/* Chest */}
               <button
                 onClick={() => handleSelect(bodyParts[2])}
                 className={`btn ${selectedPart?.id === 'chest' ? 'btn-danger' : 'btn-outline-danger'}`}
-                style={{ width: '100px', height: '100px', fontSize: '2rem' }}
+                style={{ width: '100px', height: '100px', fontSize: '0.75rem' }}
               >
-                {bodyParts[2].emoji}
+                {bodyParts[2].name}
               </button>
 
               <button
                 onClick={() => handleSelect(bodyParts[6])}
                 className={`btn ${selectedPart?.id === 'right-arm' ? 'btn-success' : 'btn-outline-success'}`}
-                style={{ width: '50px', height: '100px', fontSize: '1.5rem' }}
+                style={{ width: '64px', height: '100px', fontSize: '0.75rem' }}
               >
-                {bodyParts[6].emoji}
+                {bodyParts[6].name}
               </button>
             </div>
 
@@ -91,9 +91,9 @@ const BodyDiagram = ({ onSelect }) => {
               <button
                 onClick={() => handleSelect(bodyParts[3])}
                 className={`btn ${selectedPart?.id === 'abdomen' ? 'btn-warning' : 'btn-outline-warning'}`}
-                style={{ width: '100px', height: '80px', fontSize: '2rem' }}
+                style={{ width: '100px', height: '80px', fontSize: '0.75rem' }}
               >
-                {bodyParts[3].emoji}
+                {bodyParts[3].name}
               </button>
             </div>
 
@@ -102,9 +102,9 @@ const BodyDiagram = ({ onSelect }) => {
               <button
                 onClick={() => handleSelect(bodyParts[4])}
                 className={`btn ${selectedPart?.id === 'back' ? 'btn-secondary' : 'btn-outline-secondary'}`}
-                style={{ width: '100px', height: '60px', fontSize: '1.5rem' }}
+                style={{ width: '100px', height: '60px', fontSize: '0.75rem' }}
               >
-                {bodyParts[4].emoji}
+                {bodyParts[4].name}
               </button>
             </div>
 
@@ -113,16 +113,16 @@ const BodyDiagram = ({ onSelect }) => {
               <button
                 onClick={() => handleSelect(bodyParts[7])}
                 className={`btn ${selectedPart?.id === 'left-leg' ? 'btn-primary' : 'btn-outline-primary'}`}
-                style={{ width: '45px', height: '120px', fontSize: '1.5rem' }}
+                style={{ width: '64px', height: '120px', fontSize: '0.75rem' }}
               >
-                {bodyParts[7].emoji}
+                {bodyParts[7].name}
               </button>
               <button
                 onClick={() => handleSelect(bodyParts[8])}
                 className={`btn ${selectedPart?.id === 'right-leg' ? 'btn-primary' : 'btn-outline-primary'}`}
-                style={{ width: '45px', height: '120px', fontSize: '1.5rem' }}
+                style={{ width: '64px', height: '120px', fontSize: '0.75rem' }}
               >
-                {bodyParts[8].emoji}
+                {bodyParts[8].name}
               </button>
             </div>
           </div>
@@ -142,7 +142,7 @@ const BodyDiagram = ({ onSelect }) => {
                       : `btn-outline-${part.color}`
                   }`}
                 >
-                  {part.emoji} {part.name}
+                  {part.name}
                 </button>
               </Col>
             ))}
@@ -151,7 +151,7 @@ const BodyDiagram = ({ onSelect }) => {
 
         {selectedPart && (
           <div className="alert alert-info mb-0">
-            <strong>Selected:</strong> {selectedPart.emoji} {selectedPart.name}
+            <strong>Selected:</strong> {selectedPart.name}
           </div>
         )}
       </Card.Body>

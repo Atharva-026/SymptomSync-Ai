@@ -107,7 +107,7 @@ const RecommendationCard = ({
         {safeTips && safeTips.length > 0 && (
           <Alert variant={config.color} className="mb-0">
             <h6 className="alert-heading mb-2">
-              <strong>💡 Health Tips:</strong>
+              <strong>Health Tips:</strong>
             </h6>
             <ul className="mb-0 ps-3">
               {safeTips.map((tip, index) => (
@@ -120,7 +120,7 @@ const RecommendationCard = ({
 
       {safeSeverity === 'emergency' && (
         <Card.Footer className="bg-danger text-white">
-          <strong>⚠️ EMERGENCY:</strong> If symptoms worsen or you feel this is life-threatening, 
+          <strong>EMERGENCY:</strong> If symptoms worsen or you feel this is life-threatening, 
           call 911 or go to the nearest emergency room immediately.
         </Card.Footer>
       )}

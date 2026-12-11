@@ -13,14 +13,14 @@ const QRScannerModal = ({ show, onHide, onRecordScanned }) => {
 
   const onScanSuccess = useCallback((decodedText, decodedResult) => {
     try {
-      console.log('📷 Raw QR scan data:', decodedText);
+      console.log('Raw QR scan data:', decodedText);
 
       // Check if empty or undefined
       if (!decodedText || decodedText === 'undefined' || decodedText === 'null') {
         throw new Error('Empty QR code data');
       }
 
-      console.log('✅ Extracted QR text:', decodedText);
+      console.log('Extracted QR text:', decodedText);
 
       // Try to parse as URL first (for share links)
       try {
@@ -29,7 +29,7 @@ const QRScannerModal = ({ show, onHide, onRecordScanned }) => {
         const token = pathParts[pathParts.length - 1];
 
         if (token && token.length > 10) {
-          console.log('✅ Found share token:', token);
+          console.log('Found share token:', token);
           
           // Stop scanner before navigating
           if (html5QrcodeScannerRef.current) {
@@ -52,7 +52,7 @@ const QRScannerModal = ({ show, onHide, onRecordScanned }) => {
       // Try to parse as JSON medical record data
       try {
         const jsonData = JSON.parse(decodedText);
-        console.log('✅ Parsed medical record data:', jsonData);
+        console.log('Parsed medical record data:', jsonData);
 
         // Validate it's a medical record
         if (jsonData.type === 'MEDICAL_RECORD' || jsonData.recordId) {
@@ -78,12 +78,12 @@ const QRScannerModal = ({ show, onHide, onRecordScanned }) => {
           throw new Error('Invalid medical record format');
         }
       } catch (jsonError) {
-        console.error('❌ JSON parse failed:', jsonError);
+        console.error('JSON parse failed:', jsonError);
         throw new Error('Invalid QR code. Please scan a valid medical record QR code.');
       }
 
     } catch (err) {
-      console.error('❌ QR Scan Error:', err);
+      console.error('QR Scan Error:', err);
       setError(err.message || 'Failed to read QR code. Please try again.');
     }
   }, [navigate, onHide, onRecordScanned]);
@@ -116,9 +116,9 @@ const QRScannerModal = ({ show, onHide, onRecordScanned }) => {
             scanner.render(onScanSuccess, onScanError);
             html5QrcodeScannerRef.current = scanner;
             isInitialized.current = true;
-            console.log('✅ QR Scanner initialized');
+            console.log('QR Scanner initialized');
           } catch (err) {
-            console.error('❌ Failed to initialize scanner:', err);
+            console.error('Failed to initialize scanner:', err);
             setError('Failed to initialize camera. Please check permissions.');
           }
         }
@@ -194,7 +194,7 @@ const QRScannerModal = ({ show, onHide, onRecordScanned }) => {
 
             <Card className="border-primary mb-4">
               <Card.Header className="bg-primary text-white">
-                <h5 className="mb-0">📋 Patient Medical Record</h5>
+                <h5 className="mb-0">Patient Medical Record</h5>
               </Card.Header>
               <Card.Body>
                 <Row className="mb-3">
@@ -279,7 +279,7 @@ const QRScannerModal = ({ show, onHide, onRecordScanned }) => {
 
             <Alert variant="info">
               <small>
-                <strong>💡 Note:</strong> This information has been extracted from the patient's QR code. 
+                <strong>Note:</strong> This information has been extracted from the patient's QR code. 
                 You can review the details and take necessary action.
               </small>
             </Alert>

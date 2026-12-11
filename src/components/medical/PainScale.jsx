@@ -6,16 +6,16 @@ const PainScale = ({ onSelect }) => {
   const [selectedPain, setSelectedPain] = useState(null);
 
   const painLevels = [
-    { value: 1, label: 'Very Mild', color: 'success', emoji: '😊' },
-    { value: 2, label: 'Mild', color: 'success', emoji: '🙂' },
-    { value: 3, label: 'Uncomfortable', color: 'warning', emoji: '😐' },
-    { value: 4, label: 'Moderate', color: 'warning', emoji: '😕' },
-    { value: 5, label: 'Distracting', color: 'warning', emoji: '😟' },
-    { value: 6, label: 'Distressing', color: 'warning', emoji: '😣' },
-    { value: 7, label: 'Unmanageable', color: 'danger', emoji: '😖' },
-    { value: 8, label: 'Intense', color: 'danger', emoji: '😫' },
-    { value: 9, label: 'Severe', color: 'danger', emoji: '😰' },
-    { value: 10, label: 'Worst Possible', color: 'danger', emoji: '😱' },
+    { value: 1, label: 'Very Mild', color: 'success' },
+    { value: 2, label: 'Mild', color: 'success' },
+    { value: 3, label: 'Uncomfortable', color: 'warning' },
+    { value: 4, label: 'Moderate', color: 'warning' },
+    { value: 5, label: 'Distracting', color: 'warning' },
+    { value: 6, label: 'Distressing', color: 'warning' },
+    { value: 7, label: 'Unmanageable', color: 'danger' },
+    { value: 8, label: 'Intense', color: 'danger' },
+    { value: 9, label: 'Severe', color: 'danger' },
+    { value: 10, label: 'Worst Possible', color: 'danger' },
   ];
 
   const handleSelect = (value) => {
@@ -35,7 +35,7 @@ const PainScale = ({ onSelect }) => {
           <small className="text-success d-flex align-items-center">
             <FaSmile className="me-1" /> No Pain
           </small>
-          <div className="flex-grow-1 mx-3" style={{ height: '8px', background: 'linear-gradient(to right, #28a745, #ffc107, #fd7e14, #dc3545)', borderRadius: '4px' }}></div>
+          <div className="flex-grow-1 mx-3" style={{ height: '8px', background: 'linear-gradient(to right, #166534, #ca8a04, #c2410c, #b42318)', borderRadius: '4px' }}></div>
           <small className="text-danger d-flex align-items-center">
             Worst Pain <FaFrown className="ms-1" />
           </small>
@@ -48,11 +48,7 @@ const PainScale = ({ onSelect }) => {
                 variant={selectedPain === level.value ? level.color : 'outline-secondary'}
                 className={`w-100 py-3 transition-all ${selectedPain === level.value ? 'shadow' : ''}`}
                 onClick={() => handleSelect(level.value)}
-                style={{
-                  transform: selectedPain === level.value ? 'scale(1.05)' : 'scale(1)',
-                }}
               >
-                <div className="fs-3">{level.emoji}</div>
                 <div className="fw-bold">{level.value}</div>
                 <small className="d-block" style={{ fontSize: '0.7rem' }}>
                   {level.label}
