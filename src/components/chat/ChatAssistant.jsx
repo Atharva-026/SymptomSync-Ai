@@ -2,9 +2,12 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Button, Alert, Badge } from 'react-bootstrap';
 import {
-  FaRobot, FaUser, FaPaperPlane, FaBars, FaPlus, FaFileImport, FaTimes, FaExclamationTriangle, FaStethoscope, FaBookMedical, FaPills
+  FaRobot, FaUser, FaPaperPlane, FaBars, FaPlus, FaFileImport, FaTimes, FaExclamationTriangle, FaStethoscope, FaBookMedical, FaPills,
+  FaPaperclip, FaFilePdf
 } from 'react-icons/fa';
 import chatService from '../../services/chatService';
+import ReportSummaryCard from './ReportSummaryCard';
+import medicalRecordService from '../../services/medicalRecordService';
 import ChatSidebar from './ChatSidebar';
 import QuestionCard from './QuestionCard';
 import AssessmentCard from './AssessmentCard';
@@ -22,6 +25,7 @@ const ChatAssistant = ({ onBookAppointment }) => {
   const [conversationId, setConversationId] = useState(null);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
+  const [attachment, setAttachment] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [context, setContext] = useState(null);
@@ -32,6 +36,8 @@ const ChatAssistant = ({ onBookAppointment }) => {
 
   const bottomRef = useRef(null);
   const textareaRef = useRef(null);
+  const fileInputRef = useRef(null);
+  const reportFilesRef = useRef({});
 
   const loadConversations = useCallback(async () => {
     try {
@@ -113,17 +119,25 @@ const ChatAssistant = ({ onBookAppointment }) => {
 
   const send = async (text) => {
     const content = (text ?? input).trim();
-    if (!content || loading) return;
+    const file = text === undefined ? attachment : null;
+    if ((!content && !file) || loading) return;
 
     const tempId = `u-${Date.now()}`;
     setError('');
     setInput('');
+    setAttachment(null);
     if (textareaRef.current) textareaRef.current.style.height = 'auto';
-    setMessages((prev) => [...prev, { _id: tempId, role: 'user', content }]);
+    setMessages((prev) => [
+      ...prev,
+      { _id: tempId, role: 'user', content: content || `Shared a report: ${file.name}` }
+    ]);
     setLoading(true);
 
     try {
-      const res = await chatService.sendMessage(content, conversationId, pendingImport?.summary);
+      const res = file
+        ? await chatService.sendReport(file, content, conversationId)
+        : await chatService.sendMessage(content, conversationId, pendingImport?.summary);
+      if (file) reportFilesRef.current[res.message._id] = file;
       setConversationId(res.conversationId);
       setMessages((prev) => [...prev, res.message]);
       setPendingImport(null);
@@ -133,10 +147,39 @@ const ChatAssistant = ({ onBookAppointment }) => {
     } catch (err) {
       setMessages((prev) => prev.filter((m) => m._id !== tempId));
       setInput(content);
+      if (file) setAttachment(file);
       setError(err.response?.data?.message || 'Could not reach the assistant. Please try again.');
     } finally {
       setLoading(false);
     }
+  };
+
+  const onPickFile = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.type !== 'application/pdf') {
+      setError('Please choose a PDF file.');
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      setError('The PDF is too large (max 8 MB).');
+      return;
+    }
+    setError('');
+    setAttachment(file);
+  };
+
+  // Sends the same file to the encrypted records vault
+  const saveReport = async (file, summary) => {
+    const typeMap = { lab_report: 'lab_report', prescription: 'prescription', imaging: 'scan' };
+    const form = new FormData();
+    form.append('file', file);
+    form.append('title', (summary.title || file.name).slice(0, 120));
+    form.append('recordType', typeMap[summary.documentType] || 'other');
+    form.append('recordDate', summary.reportDate || new Date().toISOString().slice(0, 10));
+    form.append('description', 'Saved from the AI chat');
+    await medicalRecordService.uploadRecord(form);
   };
 
   const handleKeyDown = (e) => {
@@ -263,6 +306,17 @@ const ChatAssistant = ({ onBookAppointment }) => {
                       <AssessmentCard a={s.assessment} onBook={onBookAppointment ? handleBook : null} />
                     )}
 
+                    {!isUser && s?.reportSummary && (
+                      <ReportSummaryCard
+                        report={s.reportSummary}
+                        onSave={
+                          reportFilesRef.current[m._id]
+                            ? () => saveReport(reportFilesRef.current[m._id], s.reportSummary)
+                            : null
+                        }
+                      />
+                    )}
+
                     {m === lastMsg && activeQuestions && activeQuestions.length > 0 && (
                       <QuestionCard key={m._id} questions={activeQuestions} onSubmit={send} disabled={loading} />
                     )}
@@ -314,7 +368,30 @@ const ChatAssistant = ({ onBookAppointment }) => {
             </div>
           )}
 
+          {attachment && (
+            <div className="chat-import-chip">
+              <div className="d-flex align-items-center gap-2">
+                <FaFilePdf className="text-danger" />
+                <span>{attachment.name}</span>
+                <small className="text-muted">The text of this report is sent to the AI service to write the summary.</small>
+                <Button variant="link" size="sm" className="ms-auto p-0 text-muted" onClick={() => setAttachment(null)}>
+                  <FaTimes />
+                </Button>
+              </div>
+            </div>
+          )}
+
           <div className="chat-composer-inner">
+            <input ref={fileInputRef} type="file" accept="application/pdf" hidden onChange={onPickFile} />
+            <Button
+              variant="light"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={loading}
+              title="Attach a PDF report"
+              style={{ width: 40, height: 40, padding: 0 }}
+            >
+              <FaPaperclip />
+            </Button>
             <textarea
               ref={textareaRef}
               rows={1}
@@ -326,7 +403,7 @@ const ChatAssistant = ({ onBookAppointment }) => {
               disabled={loading}
               maxLength={2000}
             />
-            <Button onClick={() => send()} disabled={loading || !input.trim()} style={{ width: 40, height: 40, padding: 0 }}>
+            <Button onClick={() => send()} disabled={loading || (!input.trim() && !attachment)} style={{ width: 40, height: 40, padding: 0 }}>
               <FaPaperPlane />
             </Button>
           </div>

@@ -1,8 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const auth = require('../middleware/auth');
+const reportUpload = require('../middleware/reportUpload');
 const {
   sendMessage,
+  analyzeReport,
   importContext,
   listConversations,
   getConversation,
@@ -13,6 +15,7 @@ const {
 } = require('../controllers/chatController');
 
 router.post('/message', auth, sendMessage);
+router.post('/report', auth, reportUpload, analyzeReport);
 router.post('/import', auth, importContext);
 router.get('/conversations', auth, listConversations);
 router.get('/conversations/:id', auth, getConversation);

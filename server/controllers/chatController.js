@@ -1,7 +1,9 @@
 const Conversation = require('../models/Conversation');
 const PatientContext = require('../models/PatientContext');
 const User = require('../models/User');
-const { generateReply, summarizeConversations, generateBrief } = require('../services/chatService');
+const { generateReply, summarizeConversations, generateBrief, generateReportReply, buildContextNote } = require('../services/chatService');
+const { extractPdfText } = require('../services/pdfText');
+const { matchesDeclaredType } = require('../utils/fileSignature');
 
 const calcAge = (user) => {
   if (!user) return null;
@@ -267,6 +269,113 @@ exports.createBrief = async (req, res) => {
     if (error.name === 'CastError') {
       return res.status(400).json({ success: false, message: 'Invalid conversation' });
     }
+    aiError(res, error);
+  }
+};
+
+// POST /api/chat/report  (multipart: file, message?, conversationId?)
+// Reads a PDF report, summarises it, and keeps only the summary. The file itself is not stored.
+exports.analyzeReport = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'Please attach a PDF report' });
+    }
+    if (!matchesDeclaredType(req.file.buffer, req.file.mimetype)) {
+      return res.status(400).json({ success: false, message: 'That file is not a valid PDF' });
+    }
+
+    let text;
+    try {
+      text = await extractPdfText(req.file.buffer);
+    } catch (e) {
+      console.error('PDF read error:', e.message);
+      return res.status(422).json({ success: false, message: 'Could not read this PDF. It may be damaged or password protected.' });
+    }
+    text = text.replace(/[ \t]+\n/g, '\n').trim();
+    if (text.length < 40) {
+      return res.status(422).json({
+        success: false,
+        message: 'This PDF has no readable text, so it may be a scan or a photo. Please upload a text-based PDF.'
+      });
+    }
+    const truncated = text.length > 10000;
+    const clipped = text.slice(0, 10000);
+    const note = typeof req.body.message === 'string' ? req.body.message.trim().slice(0, 1000) : '';
+
+    let conversation;
+    if (req.body.conversationId) {
+      conversation = await Conversation.findOne({ _id: req.body.conversationId, patient: req.user.id });
+      if (!conversation) {
+        return res.status(404).json({ success: false, message: 'Conversation not found' });
+      }
+    } else {
+      conversation = new Conversation({ patient: req.user.id, title: req.file.originalname.slice(0, 60) });
+    }
+    const isNew = conversation.isNew;
+
+    const [user, ctx] = await Promise.all([
+      User.findById(req.user.id).select('age gender dateOfBirth'),
+      PatientContext.findOne({ patient: req.user.id })
+    ]);
+    const profile = {
+      age: calcAge(user),
+      gender: user?.gender,
+      conditions: ctx?.conditions,
+      medications: ctx?.medications,
+      allergies: ctx?.allergies
+    };
+
+    const reply = await generateReportReply({
+      profile,
+      history: conversation.messages,
+      text: clipped,
+      note,
+      fileName: req.file.originalname,
+      truncated
+    });
+
+    conversation.messages.push({
+      role: 'user',
+      content: note || `Shared a report: ${req.file.originalname}`,
+      structured: { attachment: { name: req.file.originalname, size: req.file.size } }
+    });
+    conversation.messages.push({
+      role: 'assistant',
+      content: reply.reply,
+      structured: {
+        mode: reply.questions.length ? 'asking' : 'info',
+        questions: reply.questions,
+        isEmergency: reply.isEmergency,
+        assessment: null,
+        reportSummary: reply.reportSummary,
+        contextNote: buildContextNote(reply.reportSummary)
+      }
+    });
+    if (isNew && reply.title) conversation.title = reply.title;
+    await conversation.save();
+
+    const u = reply.profileUpdates;
+    if (u.conditions.length || u.medications.length || u.allergies.length) {
+      await PatientContext.findOneAndUpdate(
+        { patient: req.user.id },
+        {
+          $addToSet: {
+            conditions: { $each: unique(u.conditions) },
+            medications: { $each: unique(u.medications) },
+            allergies: { $each: unique(u.allergies) }
+          }
+        },
+        { upsert: true }
+      );
+    }
+
+    res.json({
+      success: true,
+      conversationId: conversation._id,
+      title: conversation.title,
+      message: conversation.messages[conversation.messages.length - 1]
+    });
+  } catch (error) {
     aiError(res, error);
   }
 };
