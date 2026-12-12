@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const Invoice = require('../models/Invoice');
 const User = require('../models/User');
 const finance = require('../services/financeService');
+const razorpay = require('../services/razorpayService');
 
 const withDetails = (q) =>
   q
@@ -92,5 +93,43 @@ exports.setFee = async (req, res) => {
     res.json({ success: true, data: { fee: Math.round(fee) } });
   } catch (error) {
     serverError(res, 'Set fee', error);
+  }
+};
+
+// GET /api/finance/payment-config
+exports.getPaymentConfig = (req, res) => {
+  res.json({ success: true, data: { razorpay: razorpay.isEnabled() } });
+};
+
+// POST /api/finance/invoices/:id/razorpay-order
+exports.startRazorpay = async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ success: false, message: 'Invoice not found' });
+    }
+    const data = await finance.startRazorpayPayment(req.params.id, req.user.id);
+    res.json({ success: true, data });
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ success: false, message: error.message });
+    serverError(res, 'Razorpay order', error);
+  }
+};
+
+// POST /api/finance/invoices/:id/razorpay-verify
+exports.confirmRazorpay = async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ success: false, message: 'Invoice not found' });
+    }
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+    const invoice = await finance.confirmRazorpayPayment(req.params.id, req.user.id, {
+      orderId: razorpay_order_id,
+      paymentId: razorpay_payment_id,
+      signature: razorpay_signature
+    });
+    res.json({ success: true, data: invoice });
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ success: false, message: error.message });
+    serverError(res, 'Razorpay verify', error);
   }
 };

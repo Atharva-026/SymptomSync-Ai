@@ -6,14 +6,20 @@ const {
   payInvoice,
   getSummary,
   getFee,
-  setFee
+  setFee,
+  getPaymentConfig,
+  startRazorpay,
+  confirmRazorpay
 } = require('../controllers/financeController');
 
 const router = express.Router();
 
+router.get('/payment-config', protect, getPaymentConfig);
 router.get('/invoices', protect, listInvoices);
 router.get('/invoices/:id', protect, getInvoice);
 router.post('/invoices/:id/pay', protect, authorize('patient'), payInvoice);
+router.post('/invoices/:id/razorpay-order', protect, authorize('patient'), startRazorpay);
+router.post('/invoices/:id/razorpay-verify', protect, authorize('patient'), confirmRazorpay);
 router.get('/summary', protect, getSummary);
 router.get('/fee', protect, authorize('doctor'), getFee);
 router.put('/fee', protect, authorize('doctor'), setFee);

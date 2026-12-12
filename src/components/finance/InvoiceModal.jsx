@@ -76,7 +76,8 @@ const InvoiceModal = ({ show, onHide, invoice, role, onPay }) => {
           {invoice.status === 'paid' && (
             <div className="invoice-meta mt-3">
               Paid on {shortDate(invoice.paidAt)} by {invoice.paymentMethod?.toUpperCase()}. Reference{' '}
-              {invoice.paymentReference} (demo payment).
+              {invoice.paymentReference}
+              {invoice.paymentMethod === 'razorpay' ? ' (Razorpay test mode).' : ' (demo payment).'}
             </div>
           )}
           {invoice.status === 'refunded' && (

@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const mongoose = require('mongoose');
 const Invoice = require('../models/Invoice');
 const User = require('../models/User');
+const razorpay = require('./razorpayService');
 
 const PAY_METHODS = ['upi', 'card', 'netbanking'];
 
@@ -53,6 +54,7 @@ exports.createInvoiceForAppointment = async (appointment) => {
 
 // Simulated payment. The conditional update makes double payment impossible.
 exports.payInvoice = async (invoiceId, patientId, method) => {
+  if (razorpay.isEnabled()) throw httpError(400, 'Use the online checkout to pay this invoice');
   if (!PAY_METHODS.includes(method)) throw httpError(400, 'Choose a payment method');
 
   const invoice = await Invoice.findOneAndUpdate(
@@ -174,4 +176,52 @@ exports.patientSummary = async (patientId) => {
     refunded: round2(refunded.total),
     refundedCount: refunded.count
   };
+};
+
+exports.startRazorpayPayment = async (invoiceId, patientId) => {
+  if (!razorpay.isEnabled()) throw httpError(503, 'Online payments are not configured');
+
+  const invoice = await Invoice.findOne({ _id: invoiceId, patient: patientId, status: 'pending' });
+  if (!invoice) throw httpError(404, 'Invoice not found or already settled');
+
+  const order = await razorpay.createOrder({
+    amountRupees: invoice.total,
+    receipt: invoice.invoiceNumber,
+    notes: { invoiceId: String(invoice._id) }
+  });
+
+  invoice.razorpayOrderId = order.id;
+  await invoice.save();
+
+  return {
+    orderId: order.id,
+    amount: order.amount,
+    currency: order.currency,
+    keyId: razorpay.getKeyId(),
+    invoiceNumber: invoice.invoiceNumber
+  };
+};
+
+exports.confirmRazorpayPayment = async (invoiceId, patientId, { orderId, paymentId, signature }) => {
+  const invoice = await Invoice.findOne({ _id: invoiceId, patient: patientId });
+  if (!invoice) throw httpError(404, 'Invoice not found');
+
+  // Safe to call twice (for example after a page refresh)
+  if (invoice.status === 'paid' && invoice.paymentReference === paymentId) return invoice;
+  if (invoice.status !== 'pending') throw httpError(409, 'Invoice is already settled');
+
+  if (!invoice.razorpayOrderId || invoice.razorpayOrderId !== orderId) {
+    throw httpError(400, 'Payment does not match this invoice');
+  }
+  if (!razorpay.verifySignature({ orderId, paymentId, signature })) {
+    throw httpError(400, 'Payment signature could not be verified');
+  }
+
+  const updated = await Invoice.findOneAndUpdate(
+    { _id: invoice._id, status: 'pending' },
+    { $set: { status: 'paid', paymentMethod: 'razorpay', paymentReference: paymentId, paidAt: new Date() } },
+    { new: true }
+  );
+  if (!updated) throw httpError(409, 'Invoice is already settled');
+  return updated;
 };
