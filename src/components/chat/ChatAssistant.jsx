@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Button, Alert, Badge } from 'react-bootstrap';
+import { Button, Alert, Badge, Form } from 'react-bootstrap';
 import {
   FaRobot, FaUser, FaPaperPlane, FaBars, FaPlus, FaFileImport, FaTimes, FaExclamationTriangle, FaStethoscope, FaBookMedical, FaPills,
-  FaPaperclip, FaFilePdf
+  FaPaperclip, FaFilePdf, FaMicrophone, FaStop, FaVolumeUp
 } from 'react-icons/fa';
+import useSpeechRecognition from '../../hooks/useSpeechRecognition';
+import useSpeechSynthesis from '../../hooks/useSpeechSynthesis';
+import { VOICE_LANGUAGES, getSavedVoiceLang, saveVoiceLang, buildSpeechText } from '../../utils/speech';
 import chatService from '../../services/chatService';
 import ReportSummaryCard from './ReportSummaryCard';
 import medicalRecordService from '../../services/medicalRecordService';
@@ -38,6 +41,40 @@ const ChatAssistant = ({ onBookAppointment }) => {
   const textareaRef = useRef(null);
   const fileInputRef = useRef(null);
   const reportFilesRef = useRef({});
+  // Voice input and output (browser speech, nothing is stored)
+  const [voiceLang, setVoiceLang] = useState(getSavedVoiceLang);
+  const voiceBaseRef = useRef('');
+  const sentByVoiceRef = useRef(false);
+  const tts = useSpeechSynthesis();
+  const stt = useSpeechRecognition({
+    onResult: (text) => {
+      const base = voiceBaseRef.current;
+      setInput(`${base}${base && text ? ' ' : ''}${text}`.slice(0, 2000));
+    }
+  });
+
+  const speakMessage = (m) => {
+    const { lang, text } = buildSpeechText(m, voiceLang);
+    tts.speak(m._id, text, lang);
+  };
+
+  const toggleSpeak = (m) => (tts.speakingId === m._id ? tts.stop() : speakMessage(m));
+
+  const toggleMic = () => {
+    if (stt.listening) {
+      stt.stop();
+      return;
+    }
+    tts.stop();
+    voiceBaseRef.current = input.trim();
+    sentByVoiceRef.current = true;
+    stt.start(voiceLang);
+  };
+
+  const changeVoiceLang = (code) => {
+    setVoiceLang(code);
+    saveVoiceLang(code);
+  };
 
   const loadConversations = useCallback(async () => {
     try {
@@ -67,6 +104,7 @@ const ChatAssistant = ({ onBookAppointment }) => {
   }, [messages, loading]);
 
   const newChat = () => {
+    tts.stop();
     setMessages([]);
     setConversationId(null);
     setPendingImport(null);
@@ -76,6 +114,7 @@ const ChatAssistant = ({ onBookAppointment }) => {
   };
 
   const openConversation = async (id) => {
+    tts.stop();
     try {
       const res = await chatService.getConversation(id);
       setConversationId(id);
@@ -122,6 +161,11 @@ const ChatAssistant = ({ onBookAppointment }) => {
     const file = text === undefined ? attachment : null;
     if ((!content && !file) || loading) return;
 
+    const viaVoice = sentByVoiceRef.current;
+    sentByVoiceRef.current = false;
+    stt.abort();
+    tts.stop();
+
     const tempId = `u-${Date.now()}`;
     setError('');
     setInput('');
@@ -136,7 +180,7 @@ const ChatAssistant = ({ onBookAppointment }) => {
     try {
       const res = file
         ? await chatService.sendReport(file, content, conversationId)
-        : await chatService.sendMessage(content, conversationId, pendingImport?.summary);
+        : await chatService.sendMessage(content, conversationId, pendingImport?.summary, viaVoice ? voiceLang : undefined);
       if (file) reportFilesRef.current[res.message._id] = file;
       setConversationId(res.conversationId);
       setMessages((prev) => [...prev, res.message]);
@@ -144,6 +188,7 @@ const ChatAssistant = ({ onBookAppointment }) => {
       setShowImportPreview(false);
       loadConversations();
       loadContext();
+      if (viaVoice && tts.supported) speakMessage(res.message);
     } catch (err) {
       setMessages((prev) => prev.filter((m) => m._id !== tempId));
       setInput(content);
@@ -302,6 +347,18 @@ const ChatAssistant = ({ onBookAppointment }) => {
                       {isUser ? m.content : <ReactMarkdown>{m.content}</ReactMarkdown>}
                     </div>
 
+                    {!isUser && tts.supported && (
+                      <button
+                        type="button"
+                        className="chat-listen-btn"
+                        onClick={() => toggleSpeak(m)}
+                        aria-label={tts.speakingId === m._id ? 'Stop reading aloud' : 'Read this reply aloud'}
+                      >
+                        {tts.speakingId === m._id ? <FaStop aria-hidden="true" /> : <FaVolumeUp aria-hidden="true" />}
+                        <span>{tts.speakingId === m._id ? 'Stop' : 'Listen'}</span>
+                      </button>
+                    )}
+
                     {!isUser && s?.assessment && (
                       <AssessmentCard a={s.assessment} onBook={onBookAppointment ? handleBook : null} />
                     )}
@@ -381,6 +438,36 @@ const ChatAssistant = ({ onBookAppointment }) => {
             </div>
           )}
 
+          <div className="chat-voice-bar">
+            {stt.supported ? (
+              <>
+                <label htmlFor="voice-lang" className="chat-voice-label">Voice language</label>
+                <Form.Select
+                  id="voice-lang"
+                  size="sm"
+                  value={voiceLang}
+                  onChange={(e) => changeVoiceLang(e.target.value)}
+                  disabled={stt.listening}
+                >
+                  {VOICE_LANGUAGES.map((l) => (
+                    <option key={l.code} value={l.code}>{l.label}</option>
+                  ))}
+                </Form.Select>
+                <span className="chat-voice-status" role="status" aria-live="polite">
+                  {stt.listening ? 'Listening... speak now' : ''}
+                </span>
+                <small className="chat-voice-note">
+                  Audio is processed by your browser&apos;s speech service. SymptomSync does not store it.
+                </small>
+              </>
+            ) : (
+              <small className="chat-voice-note ms-0">
+                Voice input is not supported in this browser. Use Microsoft Edge or Chrome.
+              </small>
+            )}
+          </div>
+          {stt.error && <div className="chat-voice-error" role="alert">{stt.error}</div>}
+
           <div className="chat-composer-inner">
             <input ref={fileInputRef} type="file" accept="application/pdf" hidden onChange={onPickFile} />
             <Button
@@ -391,6 +478,17 @@ const ChatAssistant = ({ onBookAppointment }) => {
               style={{ width: 40, height: 40, padding: 0 }}
             >
               <FaPaperclip />
+            </Button>
+            <Button
+              variant={stt.listening ? 'danger' : 'light'}
+              onClick={toggleMic}
+              disabled={loading || !stt.supported}
+              aria-pressed={stt.listening}
+              aria-label={stt.listening ? 'Stop voice input' : 'Start voice input'}
+              title={stt.listening ? 'Stop' : 'Speak your symptoms'}
+              style={{ width: 40, height: 40, padding: 0 }}
+            >
+              {stt.listening ? <FaStop /> : <FaMicrophone />}
             </Button>
             <textarea
               ref={textareaRef}

@@ -1,8 +1,8 @@
 import api from './api';
 
 const chatService = {
-  sendMessage: async (message, conversationId, importedContext) => {
-    const res = await api.post('/chat/message', { message, conversationId, importedContext });
+  sendMessage: async (message, conversationId, importedContext, language) => {
+    const res = await api.post('/chat/message', { message, conversationId, importedContext, language });
     return res.data;
   },
   sendReport: async (file, message, conversationId) => {
