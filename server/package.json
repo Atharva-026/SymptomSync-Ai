@@ -26,6 +26,7 @@
     "nodemailer": "^6.9.13",
     "pdf-parse": "^2.4.5",
     "pdfjs-dist": "^5.4.530",
+    "pdfkit": "^0.21.0",
     "qrcode": "^1.5.4",
     "sharp": "^0.34.5",
     "socket.io": "^4.8.3",

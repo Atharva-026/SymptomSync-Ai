@@ -5,6 +5,8 @@ const data = (res) => res.data.data;
 const financeService = {
   getInvoices: async () => data(await api.get('/finance/invoices')),
   getInvoice: async (id) => data(await api.get(`/finance/invoices/${id}`)),
+  downloadInvoicePdf: async (id) =>
+    (await api.get(`/finance/invoices/${id}/pdf`, { responseType: 'blob' })).data,
   payInvoice: async (id, method) => data(await api.post(`/finance/invoices/${id}/pay`, { method })),
   getSummary: async () => data(await api.get('/finance/summary')),
   getPaymentConfig: async () => data(await api.get('/finance/payment-config')),

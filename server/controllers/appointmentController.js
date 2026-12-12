@@ -2,14 +2,8 @@ const Appointment = require('../models/Appointment');
 const Assessment = require('../models/Assessment');
 const User = require('../models/User');
 const financeService = require('../services/financeService');
-const { sendEmail } = require('../services/emailService');
+const notifications = require('../services/notifications');
 const { emitNotification } = require('../socket/socketHandler');
-
-// Email must never make a booking fail
-const safeEmail = (options) =>
-  sendEmail(options).catch((err) =>
-    console.error('Email failed (booking still saved):', err.message)
-  );
 
 // @desc    Create new appointment
 // @route   POST /api/appointments
@@ -65,40 +59,8 @@ exports.createAppointment = async (req, res) => {
     await appointment.populate('patient', 'name email');
     await appointment.populate('doctor', 'name email specialty');
 
-    // Send email to doctor
-    const emailContent = `
-      <h2>New Appointment Scheduled</h2>
-      <p><strong>Patient:</strong> ${appointment.patient.name}</p>
-      <p><strong>Date:</strong> ${date}</p>
-      <p><strong>Time:</strong> ${time}</p>
-      <p><strong>Risk Level:</strong> ${riskLevel}%</p>
-      ${isUrgent ? '<p style="color: red;"><strong>⚠️ URGENT APPOINTMENT</strong></p>' : ''}
-      <p>Please login to your dashboard to view details.</p>
-    `;
-
-    safeEmail({
-      email: doctor.email,
-      subject: 'New Patient Appointment - SymptomSync AI',
-      html: emailContent
-    });
-
-    // Send email to patient
-    const patientEmailContent = `
-      <h2>Appointment Confirmed</h2>
-      <p>Dear ${appointment.patient.name},</p>
-      <p>Your appointment has been successfully scheduled.</p>
-      <p><strong>Doctor:</strong> ${appointment.doctor.name}</p>
-      <p><strong>Specialty:</strong> ${appointment.doctor.specialty}</p>
-      <p><strong>Date:</strong> ${date}</p>
-      <p><strong>Time:</strong> ${time}</p>
-      <p>You will receive a reminder 15 minutes before your appointment.</p>
-    `;
-
-    safeEmail({
-      email: appointment.patient.email,
-      subject: 'Appointment Confirmation - SymptomSync AI',
-      html: patientEmailContent
-    });
+    // Emails: confirmation with invoice to the patient, notice to the doctor
+    notifications.bookingCreated({ appointmentId: appointment._id, invoiceId: invoice._id });
 
     // Emit real-time notification to doctor
     emitNotification(doctorId, {
@@ -278,6 +240,8 @@ exports.cancelAppointment = async (req, res) => {
     await financeService
       .onAppointmentCancelled(appointment._id)
       .catch((err) => console.error('Invoice update failed:', err.message));
+
+    notifications.appointmentCancelled({ appointmentId: appointment._id, cancelledById: uid });
 
     res.status(200).json({ success: true, message: 'Appointment cancelled successfully' });
   } catch (error) {

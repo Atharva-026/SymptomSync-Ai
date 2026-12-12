@@ -23,6 +23,7 @@ const invoiceSchema = new mongoose.Schema({
   paymentMethod: String,
   paymentReference: String,
   razorpayOrderId: String,
+  receiptSentAt: { type: Date, default: null },
   paidAt: Date,
   refundedAt: Date
 }, { timestamps: true });

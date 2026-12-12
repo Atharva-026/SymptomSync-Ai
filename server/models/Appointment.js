@@ -58,6 +58,10 @@ const appointmentSchema = new mongoose.Schema({
   endTime: {
     type: Date
   },
+  reminderSentAt: {
+    type: Date,
+    default: null
+  },
   createdAt: {
     type: Date,
     default: Date.now

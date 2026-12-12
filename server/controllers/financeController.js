@@ -3,6 +3,8 @@ const Invoice = require('../models/Invoice');
 const User = require('../models/User');
 const finance = require('../services/financeService');
 const razorpay = require('../services/razorpayService');
+const notifications = require('../services/notifications');
+const { buildInvoicePdf } = require('../services/invoicePdf');
 
 const withDetails = (q) =>
   q
@@ -23,6 +25,31 @@ exports.listInvoices = async (req, res) => {
     res.json({ success: true, data: invoices });
   } catch (error) {
     serverError(res, 'List invoices', error);
+  }
+};
+
+// GET /api/finance/invoices/:id/pdf
+exports.downloadInvoicePdf = async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ success: false, message: 'Invoice not found' });
+    }
+    const invoice = await withDetails(Invoice.findById(req.params.id));
+    if (!invoice) return res.status(404).json({ success: false, message: 'Invoice not found' });
+
+    const uid = req.user.id;
+    const allowed = String(invoice.patient?._id) === uid || String(invoice.doctor?._id) === uid;
+    if (!allowed) return res.status(403).json({ success: false, message: 'Not authorized' });
+
+    const pdf = await buildInvoicePdf(invoice);
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Length': pdf.length,
+      'Content-Disposition': `attachment; filename="${invoice.invoiceNumber}.pdf"`
+    });
+    res.send(pdf);
+  } catch (error) {
+    serverError(res, 'Invoice PDF', error);
   }
 };
 
@@ -52,6 +79,7 @@ exports.payInvoice = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Invoice not found' });
     }
     const invoice = await finance.payInvoice(req.params.id, req.user.id, req.body.method);
+    notifications.paymentReceived({ invoiceId: invoice._id });
     res.json({ success: true, data: invoice });
   } catch (error) {
     if (error.status) return res.status(error.status).json({ success: false, message: error.message });
@@ -127,6 +155,7 @@ exports.confirmRazorpay = async (req, res) => {
       paymentId: razorpay_payment_id,
       signature: razorpay_signature
     });
+    notifications.paymentReceived({ invoiceId: invoice._id });
     res.json({ success: true, data: invoice });
   } catch (error) {
     if (error.status) return res.status(error.status).json({ success: false, message: error.message });

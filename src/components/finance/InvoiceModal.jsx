@@ -1,11 +1,28 @@
 import React from 'react';
 import { Modal, Button, Table, Badge } from 'react-bootstrap';
 import { inr, shortDate, STATUS_VARIANT } from '../../utils/format';
+import financeService from '../../services/financeService';
 import './finance.css';
 
 const InvoiceModal = ({ show, onHide, invoice, role, onPay }) => {
   if (!invoice) return null;
   const isDoctor = role === 'doctor';
+
+  const download = async () => {
+    try {
+      const blob = await financeService.downloadInvoicePdf(invoice._id);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${invoice.invoiceNumber}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      alert('Could not download the invoice.');
+    }
+  };
 
   return (
     <Modal show={show} onHide={onHide} size="lg" centered scrollable>
@@ -91,6 +108,9 @@ const InvoiceModal = ({ show, onHide, invoice, role, onPay }) => {
             Pay now
           </Button>
         )}
+        <Button variant="outline-primary" onClick={download}>
+          Download PDF
+        </Button>
         <Button variant="outline-secondary" onClick={() => window.print()}>
           Print
         </Button>

@@ -119,6 +119,7 @@ const io = require('socket.io')(server, {
 });
 
 initializeSocket(io);
+require('./services/reminderScheduler').start();
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {
